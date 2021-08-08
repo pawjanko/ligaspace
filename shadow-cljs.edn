@@ -1,7 +1,5 @@
 {:nrepl {:port 8777}
 
- 
-
  :source-paths ["src" "test"]
 
  :dependencies
@@ -9,9 +7,10 @@
   [re-frame "1.2.0"]
   [bidi "2.1.6"]
   [kibu/pushy "0.3.8"]
-
   [binaryage/devtools "1.0.3"]
-  [re-frisk "1.5.1"]]
+  [re-frisk "1.5.1"]
+;;   [mount "0.1.16"]
+  [com.taoensso/timbre "5.1.2"]]
 
  :dev-http
  {8280 "resources/public"
@@ -25,9 +24,8 @@
    :modules
    {:app {:init-fn ligaspace.core/init}}
    :devtools
-   {:preloads [
-               re-frisk.preload]}
+   {:preloads [re-frisk.preload]}
    :dev
    {:compiler-options
     {:closure-defines
-     { }}}}}}
+     {}}}}}}

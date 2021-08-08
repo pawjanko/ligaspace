@@ -17,3 +17,4 @@ nenv/
 /.shadow-cljs/
 
 .calva/
+.lsp/

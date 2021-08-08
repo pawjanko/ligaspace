@@ -3,8 +3,7 @@
    [re-frame.core :as re-frame]
    [ligaspace.events :as events]
    [ligaspace.routes :as routes]
-   [ligaspace.subs :as subs]
-   ["keycloak-js" :as keycloak-js]))
+   [ligaspace.subs :as subs]))
 
 (defn home-panel []
   (let [name (re-frame/subscribe [::subs/name])]
@@ -28,7 +27,7 @@
 (defn leagues-panel []
   ;; [:div [top-bar] [:p (.log js/console (js/Keycloak.))]]
   ;; [:div [top-bar] [:p (.log js/console "lodash" (.keycloak-js (clj->js {})) js/console)]])
-  [:div [top-bar] [:p (.log js/console "lodash" (keycloak-js (clj->js {})) js/console)]])
+  [:div [top-bar] [:p "foo"]])
 
 (defmethod routes/panels :leagues-panel [] [leagues-panel])
 
