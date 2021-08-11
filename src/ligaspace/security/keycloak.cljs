@@ -1,4 +1,4 @@
-(ns ligaspace.keycloak
+(ns ligaspace.security.keycloak
   (:require
   ;;  [mount.core :refer [defstate]]
    [re-frame.core :as re-frame]
@@ -39,7 +39,7 @@
                                         (info "user-info:" (js->clj user-info)))
                                       ;; if we succeed to load the user info we dispatch a re-frame event to store the user info in DB
                                       ;; and store the token in a "X-Authorization-Token" cookie
-                                      (re-frame/dispatch [:ligaspace.events/set-user-info
+                                      (re-frame/dispatch [:ligaspace.security.events/set-user-info
                                                           (merge {:token (.-token keycloak-obj)}
                                                                  (js->clj user-info :keywordize-keys true))])))))))
         (.error (fn [] (error "Failed to initialize Keycloak"))))

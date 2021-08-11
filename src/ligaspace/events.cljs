@@ -17,11 +17,3 @@
  ::set-active-panel
  (fn [{:keys [db]} [_ active-panel]]
    {:db (assoc db :active-panel active-panel)}))
-
-
-(re-frame/reg-event-fx
- ::set-user-info
- [(re-frame/inject-cofx :cookie)]
- (fn [{:keys [db]} [_ user-info]]
-   {:cookie {"X-Authorization-Token" (:token user-info)}
-    :db (assoc db :user-info user-info)}))

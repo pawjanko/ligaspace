@@ -5,7 +5,8 @@
    [ligaspace.events :as events]
    [ligaspace.routes :as routes]
    [ligaspace.views :as views]
-   [ligaspace.config :as config]))
+   [ligaspace.config :as config]
+   [ligaspace.security.events :as security-events]))
 
 
 (defn dev-setup []
