@@ -1,21 +1,16 @@
 (ns ligaspace.keycloak
-  (:require [mount.core :refer [defstate]]
-            [re-frame.core :as re-frame]
-            [taoensso.timbre :as timbre :refer-macros [log  trace  debug  info  warn  error  fatal  report
-                                                       logf tracef debugf infof warnf errorf fatalf reportf
-                                                       spy get-env]]
+  (:require
+  ;;  [mount.core :refer [defstate]]
+   [re-frame.core :as re-frame]
+   [taoensso.timbre :as timbre :refer-macros [log  trace  debug  info  warn  error  fatal  report
+                                              logf tracef debugf infof warnf errorf fatalf reportf
+                                              spy get-env]]
             ;; [myapp.front.interval :as interval]
-            [ligaspace.config :as config]
-            ["keycloak-js" :as keycloak-js])
-  )
+   [ligaspace.config :as config]
+   ["keycloak-js" :as keycloak-js]))
 
-;; The keycloak configuration stored in the project.cloj file and "load" at compile time
-(def config {:url "https://keycloak.mydomain.com/auth"
-             :realm "myrealm"
-             :clientId "myapp"
-             :credentials {:secret "93e34684-f889-4021-851a-4dd278138612"}})
-(when config/debug?
-  (info "myapp.front config loaded" config))
+
+
 
 ;; (defn- start-token-refresher []
 ;;   ;; event triggered every 30s to check for the keycloak token to be updated
@@ -55,9 +50,9 @@
 
 (declare logout);; declare the logout symbol and bind it after as we must use the keycloak object to logout
 
-(defstate keycloak ;; the value inside the state must be deferred using "@"
-  :start (init-and-authenticate config)
-  :stop (logout))
+;; (defstate keycloak ;; the value inside the state must be deferred using "@"
+;;   :start (init-and-authenticate config)
+;;   :stop (logout))
 
 (defn logout [] ;; here the logout fn can be properly defined as the keycloak state is initialized
   (.logout @keycloak))
@@ -77,7 +72,11 @@
 ;;       (.error (fn [] (.logout @keycloak))))
 ;;   {:db (:db cofx)})
 
-(init-and-authenticate config)
-(+ 1 2)
-keycloak
-*ns*
+(init-and-authenticate {:url "http://127.0.0.1:8080/auth/"
+                        ;; :ssl-required "external"
+                        :clientId "lsapp"
+                        :realm "ligaspace"
+                        ;; :resource "lsapp"
+                        :public-client true
+                        ;; :confidential-port 0
+                        })

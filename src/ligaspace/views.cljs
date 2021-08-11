@@ -25,8 +25,6 @@
     [:a {:class "item"} "ZESPOŁY"]]])
 
 (defn leagues-panel []
-  ;; [:div [top-bar] [:p (.log js/console (js/Keycloak.))]]
-  ;; [:div [top-bar] [:p (.log js/console "lodash" (.keycloak-js (clj->js {})) js/console)]])
   [:div [top-bar] [:p "foo"]])
 
 (defmethod routes/panels :leagues-panel [] [leagues-panel])

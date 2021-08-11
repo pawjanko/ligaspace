@@ -1,8 +1,7 @@
 (ns ligaspace.events
   (:require
    [re-frame.core :as re-frame]
-   [ligaspace.db :as db]
-   ))
+   [ligaspace.db :as db]))
 
 (re-frame/reg-event-db
  ::initialize-db
@@ -10,8 +9,8 @@
    db/default-db))
 
 (re-frame/reg-event-fx
-  ::navigate
-  (fn [_ [_ handler]]
+ ::navigate
+ (fn [_ [_ handler]]
    {:navigate handler}))
 
 (re-frame/reg-event-fx
