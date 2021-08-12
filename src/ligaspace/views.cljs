@@ -22,7 +22,9 @@
    [:div {:class "ui inverted secondary menu"}
     [:a {:class "disabled item"} "LIGASPACE"]
     [:a {:class "active item"} "LIGI"]
-    [:a {:class "item"} "ZESPOŁY"]]])
+    [:a {:class "item"} "ZESPOŁY"]
+    [:a {:class "item" :on-click #(re-frame/dispatch [:ligaspace.security.events/logout-user])} "LOGOUT"]
+    ]])
 
 (defn leagues-panel []
   [:div [top-bar] [:p "foo"]])
