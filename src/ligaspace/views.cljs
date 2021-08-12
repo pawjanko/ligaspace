@@ -12,7 +12,7 @@
       (str "Hello from " @name ". This is the Home Page.eeeeeeeeeeXs")]
 
      [:div
-      [:a {:on-click #(re-frame/dispatch [::events/navigate :about])}
+      [:a {:on-click #(re-frame/dispatch [::events/navigate :leagues])}
        "go to About Page"]]]))
 
 (defmethod routes/panels :home-panel [] [home-panel])

@@ -3,10 +3,13 @@
    [re-frame.core :as re-frame]
    [ligaspace.db :as db]))
 
-(re-frame/reg-event-db
+
+(re-frame/reg-event-fx
  ::initialize-db
- (fn [_ _]
-   db/default-db))
+ (fn [_ [_ _]]
+   {:db db/default-db
+    :fx [[:dispatch [:ligaspace.security.events/authenticate-user]]]}))
+
 
 (re-frame/reg-event-fx
  ::navigate

@@ -48,14 +48,14 @@
     ;; Then we return the stateful Keycloak object that will represent the "state" of the security stuff in our app (see the defstate :start fn below)
     keycloak-obj))
 
-(declare logout);; declare the logout symbol and bind it after as we must use the keycloak object to logout
+;; (declare logout);; declare the logout symbol and bind it after as we must use the keycloak object to logout
 
 ;; (defstate keycloak ;; the value inside the state must be deferred using "@"
 ;;   :start (init-and-authenticate config)
 ;;   :stop (logout))
 
-(defn logout [] ;; here the logout fn can be properly defined as the keycloak state is initialized
-  (.logout @keycloak))
+;; (defn logout [] ;; here the logout fn can be properly defined as the keycloak state is initialized
+;;   (.logout @keycloak))
 
 ;; (defn check-to-update-token
 ;;   "re-frame compatible function that will check if a token refreshing is needed and do it consequently, dispatch an event with the refreshed token hereafter"
@@ -72,11 +72,11 @@
 ;;       (.error (fn [] (.logout @keycloak))))
 ;;   {:db (:db cofx)})
 
-(init-and-authenticate {:url "http://127.0.0.1:8080/auth/"
-                        ;; :ssl-required "external"
-                        :clientId "lsapp"
-                        :realm "ligaspace"
-                        ;; :resource "lsapp"
-                        :public-client true
-                        ;; :confidential-port 0
-                        })
+;; (init-and-authenticate {:url "http://127.0.0.1:8080/auth/"
+;;                         ;; :ssl-required "external"
+;;                         :clientId "lsapp"
+;;                         :realm "ligaspace"
+;;                         ;; :resource "lsapp"
+;;                         :public-client true
+;;                         ;; :confidential-port 0
+;;                         })
