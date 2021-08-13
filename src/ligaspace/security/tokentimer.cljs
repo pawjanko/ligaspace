@@ -3,6 +3,9 @@
             [re-frame.core :refer [reg-event-db dispatch]])
   (:require-macros [cljs.core.async.macros :refer [ go-loop]]))
 
+; TODO understand this file
+
+
 (defn- interval
   "Returns a control channel to an interval. Commands are:
   - `:start`: Starts counting time. If counter is already active, does nothing;
