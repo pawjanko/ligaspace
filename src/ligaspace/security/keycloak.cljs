@@ -1,21 +1,16 @@
 (ns ligaspace.security.keycloak
   (:require
-  ;;  [mount.core :refer [defstate]]
    [re-frame.core :as re-frame]
-   [taoensso.timbre :as timbre :refer-macros [log  trace  debug  info  warn  error  fatal  report
-                                              logf tracef debugf infof warnf errorf fatalf reportf
-                                              spy get-env]]
-            ;; [myapp.front.interval :as interval]
+   [taoensso.timbre :as timbre :refer-macros [debug info error]]
+   [ligaspace.security.tokentimer :as interval] ; TODO interval wtf?
    [ligaspace.config :as config]
    ["keycloak-js" :as keycloak-js]))
 
-
-
-
-;; (defn- start-token-refresher []
-;;   ;; event triggered every 30s to check for the keycloak token to be updated
-;;   (interval/register-interval-handlers :myapp.front.events/token-to-update nil 30000)
-;;   (re-frame/dispatch [:token-to-update/start]))
+; TODO cleanup here a little bit
+(defn- start-token-refresher []
+  ;; event triggered every 30s to check for the keycloak token to be updated
+  (interval/register-interval-handlers :ligaspace.security.events/token-to-update nil 30000)
+  (re-frame/dispatch [:token-to-update/start])) ; TODO is this dispatch necesarry?
 
 (defn init-and-authenticate
   [keycloak-config]
@@ -35,8 +30,7 @@
                           (.loadUserInfo)
                           (.success (fn [user-info]
                                       (when config/debug?
-                                        (info "token is " (.-token keycloak-obj))
-                                        (info "user-info:" (js->clj user-info)))
+                                        (info "User token is " (.-token keycloak-obj)))
                                       ;; if we succeed to load the user info we dispatch a re-frame event to store the user info in DB
                                       ;; and store the token in a "X-Authorization-Token" cookie
                                       (re-frame/dispatch [:ligaspace.security.events/set-user-info
@@ -44,39 +38,19 @@
                                                                  (js->clj user-info :keywordize-keys true))])))))))
         (.error (fn [] (error "Failed to initialize Keycloak"))))
     ;; The token is short lived so we must refresh it regularly, here we start the refresher "background" process thanks to core.async
-    ;; (start-token-refresher) TODO 
+    (start-token-refresher)
     ;; Then we return the stateful Keycloak object that will represent the "state" of the security stuff in our app (see the defstate :start fn below)
     keycloak-obj))
 
-;; (declare logout);; declare the logout symbol and bind it after as we must use the keycloak object to logout
 
-;; (defstate keycloak ;; the value inside the state must be deferred using "@"
-;;   :start (init-and-authenticate config)
-;;   :stop (logout))
 
-;; (defn logout [] ;; here the logout fn can be properly defined as the keycloak state is initialized
-;;   (.logout @keycloak))
 
-;; (defn check-to-update-token
-;;   "re-frame compatible function that will check if a token refreshing is needed and do it consequently, dispatch an event with the refreshed token hereafter"
-;;   [cofx event]
-;;   (info "Check to update Keycloak Token" event)
-;;   (-> @keycloak
-;;       (.updateToken 180);refresh token every 180 seconds / 3mn
-;;       (.success (fn [refreshed]
-;;                   (info "token refreshed?" refreshed)
-;;                   (when refreshed
-;;                     ;;update the token in cookies and local storage
-;;                     (re-frame/dispatch [:myapp.front.events/set-token-updated
-;;                                         {:token (.-token @keycloak)}]))))
-;;       (.error (fn [] (.logout @keycloak))))
-;;   {:db (:db cofx)})
-
-;; (init-and-authenticate {:url "http://127.0.0.1:8080/auth/"
-;;                         ;; :ssl-required "external"
-;;                         :clientId "lsapp"
-;;                         :realm "ligaspace"
-;;                         ;; :resource "lsapp"
-;;                         :public-client true
-;;                         ;; :confidential-port 0
-;;                         })
+(defn check-to-update-token
+  [kc-object]
+  (let [kc kc-object]
+    (-> kc
+        (.updateToken 180);refresh token every 180 seconds / 3mn
+        (.success (fn [refreshed]                    
+                    (when refreshed                    
+                      (re-frame/dispatch [:ligaspace.security.events/token-to-update-save  (.-token kc)]))))
+        (.error (fn [] (.logout kc))))))

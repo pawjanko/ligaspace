@@ -9,7 +9,6 @@
  (fn [{:keys [db]} [_ user-info]]
    {:db (assoc db :user-info (select-keys user-info [:token :sub]))}))
 
-
 (re-frame/reg-event-fx
  ::authenticate-user ; TODO maybe it can be reg-fx
  (fn [{:keys [db]} [_ _]]
@@ -20,3 +19,14 @@
  (fn [{:keys [db]} [_ _]]
    (.logout (:kc db))
    {:db (assoc db :kc nil)}))
+
+(re-frame/reg-event-fx
+ :token-to-update/tick ; TODO check if it can be :: instead of :
+ (fn [cofx _]
+   (kc/check-to-update-token (get-in cofx [:db :kc]))
+   {}))
+
+(re-frame/reg-event-fx
+ ::token-to-update-save
+ (fn [{:keys [db]} [_ token]]
+   {:db (assoc-in db [:user-info :token] token)}))
