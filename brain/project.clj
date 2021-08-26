@@ -6,6 +6,7 @@
   :dependencies [[org.clojure/clojure "1.10.1"]
                  [ring "1.9.4"]
                  [ring/ring-defaults "0.3.3"]
-                 [metosin/reitit "0.5.15"]]
+                 [metosin/reitit "0.5.15"]
+                 [metosin/muuntaja "0.6.8"]]
   :repl-options {:init-ns ligaspace.brain.core}
   :main ligaspace.brain.core)
