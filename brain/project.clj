@@ -18,7 +18,7 @@
   :migratus {:store :database ; TODO change this config
              :migration-dir "migrations"
              :db {:classname "org.postgresql.Driver"
-                  :subprotocol "postgresql"
+                  :subprotocol "postgres"
                   :subname "//localhost/ligaspace"
                   :user "postgres"
                   :password "postgres"}})
