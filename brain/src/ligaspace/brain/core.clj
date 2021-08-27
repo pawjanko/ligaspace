@@ -12,6 +12,8 @@
    :body {:foo "foo"
           :bar 2}})
 
+
+
 (def app
   (reitit-ring/ring-handler
    (reitit-ring/router
@@ -22,6 +24,10 @@
     (reitit-ring/create-resource-handler {:path "/" :root "/public"})
     (reitit-ring/create-default-handler))
    {:middleware middleware})) ; TODO change to middleware per env
+
+
+
+
 
 
 (defn -main [& args]

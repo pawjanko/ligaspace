@@ -7,6 +7,18 @@
                  [ring "1.9.4"]
                  [ring/ring-defaults "0.3.3"]
                  [metosin/reitit "0.5.15"]
-                 [metosin/muuntaja "0.6.8"]]
+                 [metosin/muuntaja "0.6.8"]
+                 [oksql "1.3.2"]
+                 [com.taoensso/timbre "5.1.2"]
+                 [com.fzakaria/slf4j-timbre "0.3.21"]
+                 [migratus "1.3.5"]]
+  :plugins [[migratus-lein "0.7.3"]]
   :repl-options {:init-ns ligaspace.brain.core}
-  :main ligaspace.brain.core)
+  :main ligaspace.brain.core
+  :migratus {:store :database ; TODO change this config
+             :migration-dir "migrations"
+             :db {:classname "org.postgresql.Driver"
+                  :subprotocol "postgresql"
+                  :subname "//localhost/ligaspace"
+                  :user "postgres"
+                  :password "postgres"}})
