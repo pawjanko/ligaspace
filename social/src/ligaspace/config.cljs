@@ -5,8 +5,8 @@
 
 
 (def keycloak-config
-  (let [common-config {:clientId "lsapp"
-                       :realm "ligaspace"
+  (let [common-config {:clientId "ligaspace"
+                       :realm "LIGASPACE"
                        :public-client true}]
     (if debug?
       (assoc common-config :url "http://127.0.0.1:8080/auth/")

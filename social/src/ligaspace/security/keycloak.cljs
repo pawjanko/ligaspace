@@ -15,22 +15,23 @@
 (defn init-and-authenticate
   [keycloak-config]
   (debug "load keycloak with config " keycloak-config)
-  (let [js-keycloak-config (clj->js keycloak-config)        
+  (let [js-keycloak-config (clj->js keycloak-config)
         keycloak-obj (keycloak-js js-keycloak-config)]
-    (-> keycloak-obj        
+    (-> keycloak-obj
         (.init #js {"onLoad" "login-required"
                     "checkLoginIframe" false})
-        (.success (fn [authenticated]                                        
+        (.success (fn [authenticated]
                     (when authenticated
                       (-> keycloak-obj
                           (.loadUserInfo)
                           (.success (fn [user-info]
                                       (when config/debug?
-                                        (info "User token is " (.-token keycloak-obj)))                                      
+                                        (info "User token is " (.-token keycloak-obj)))
                                       (re-frame/dispatch [:ligaspace.security.events/set-user-info
                                                           (merge {:token (.-token keycloak-obj)}
                                                                  (js->clj user-info :keywordize-keys true))])))))))
-        (.error (fn [] (error "Failed to initialize Keycloak"))))
+        (.error (fn []
+                  (error "Failed to initialize Keycloak")))) ; TODO should be redirect to Keycloak
     (start-token-refresher)
     keycloak-obj))
 
@@ -42,7 +43,7 @@
   (let [kc kc-object]
     (-> kc
         (.updateToken 180)
-        (.success (fn [refreshed]                    
-                    (when refreshed                    
+        (.success (fn [refreshed]
+                    (when refreshed
                       (re-frame/dispatch [:ligaspace.security.events/token-to-update-save  (.-token kc)]))))
         (.error (fn [] (.logout kc))))))
