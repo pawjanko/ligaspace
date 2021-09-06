@@ -8,6 +8,22 @@ where id = :id
 
 -- name: insert
 -- fn: first
-insert into users (id, username)
-values (:id, :username)
+insert into users (
+    id, 
+    username, 
+    first_name, 
+    last_name,
+    email, 
+    avatar_url,
+    email_verified,    
+    last_change)
+values (
+    :id, 
+    :username,
+    :first_name, 
+    :last_name, 
+    :email,
+    :avatar_url,
+    :email_verified,
+    :last_change)
 returning *

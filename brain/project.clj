@@ -11,7 +11,11 @@
                  [oksql "1.3.2"]
                  [com.taoensso/timbre "5.1.2"]
                  [com.fzakaria/slf4j-timbre "0.3.21"]
-                 [migratus "1.3.5"]]
+                 [migratus "1.3.5"]
+                 [com.novemberain/langohr "5.2.0"]
+                 [mount "0.1.16"]
+                 [cheshire "5.10.0"]
+                 [tick "0.4.32"]]
   :plugins [[migratus-lein "0.7.3"]]
   :repl-options {:init-ns ligaspace.brain.core}
   :main ligaspace.brain.core
@@ -22,3 +26,6 @@
                   :subname "//localhost/ligaspace"
                   :user "postgres"
                   :password "postgres"}})
+
+
+

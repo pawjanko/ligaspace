@@ -3,7 +3,9 @@
             [reitit.ring :as reitit-ring]
             [ring.adapter.jetty :refer [run-jetty]]
             [muuntaja.core :as m]
-            [reitit.ring.middleware.muuntaja :as muuntaja]))
+            [reitit.ring.middleware.muuntaja :as muuntaja]
+            [ligaspace.brain.keycloaksync :refer [keycloak-sync]]
+            [mount.core :as mount]))
 
 
 (defn index-handler
@@ -25,12 +27,7 @@
     (reitit-ring/create-default-handler))
    {:middleware middleware})) ; TODO change to middleware per env
 
-
-
-
-
-
 (defn -main [& args]
   (let [port 3000]
-    (run-jetty #'app {:port port :join? false})))
-
+    (run-jetty #'app {:port port :join? false}))
+  (mount/start))
