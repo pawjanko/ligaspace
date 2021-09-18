@@ -15,7 +15,12 @@
                  [com.novemberain/langohr "5.2.0"]
                  [mount "0.1.16"]
                  [cheshire "5.10.0"]
-                 [tick "0.4.32"]]
+                 [tick "0.4.32"]
+                 [amazonica "0.3.156" :exclusions [com.amazonaws/aws-java-sdk
+                                                   com.amazonaws/amazon-kinesis-client
+                                                   com.amazonaws/dynamodb-streams-kinesis-adapter]]
+                 [com.amazonaws/aws-java-sdk-core "1.11.968"]
+                 [com.amazonaws/aws-java-sdk-s3 "1.11.968"]]
   :plugins [[migratus-lein "0.7.3"]]
   :repl-options {:init-ns ligaspace.brain.core}
   :main ligaspace.brain.core
@@ -26,6 +31,3 @@
                   :subname "//localhost/ligaspace"
                   :user "postgres"
                   :password "postgres"}})
-
-
-

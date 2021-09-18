@@ -14,7 +14,7 @@ insert into users (
     first_name, 
     last_name,
     email, 
-    avatar_url,
+    profile_picture_url,
     email_verified,    
     last_change)
 values (
@@ -23,7 +23,7 @@ values (
     :first_name, 
     :last_name, 
     :email,
-    :avatar_url,
+    :profile_picture_url,
     :email_verified,
     :last_change)
 returning *

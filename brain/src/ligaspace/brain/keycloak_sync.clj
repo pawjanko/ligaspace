@@ -1,4 +1,4 @@
-(ns ligaspace.brain.keycloaksync
+(ns ligaspace.brain.keycloak_sync
   (:gen-class)
   (:require [langohr.core      :as rmq]
             [langohr.channel   :as lch]
@@ -12,7 +12,6 @@
 
 ; TODO lot of changes here
 
-
 (defn convert-payload [message]
   (-> message
       (select-keys [:userId])
@@ -22,11 +21,9 @@
       (assoc :first_name (get-in message [:details :first_name]))
       (assoc :last_name (get-in message [:details :last_name]))
       (assoc :email (get-in message [:details :email]))
-      (assoc :avatar_url nil)
+      (assoc :profile_picture_url nil)
       (assoc :email_verified false)
       (assoc :last_change (java.sql.Timestamp/from (t/now)))))
-
-
 
 
 (defn -message-handler
@@ -37,8 +34,6 @@
         (db-users/create-user))))
 
 
-
-
 (defn -message-handler-validate-email
   [_ _ ^bytes payload]
   (let [message (json/parse-string (String. payload "UTF-8") true)]
@@ -46,7 +41,6 @@
         (:userId)
         (java.util.UUID/fromString)
         (db-users/update-email-verified true (java.sql.Timestamp/from (t/now))))))
-
 
 (defn -start-sync
   []
