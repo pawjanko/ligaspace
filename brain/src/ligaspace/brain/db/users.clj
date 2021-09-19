@@ -36,6 +36,7 @@
   (-insert :users user))
 
 (defn update-email-verified [user-id is-email-verified last_change]
+  (info (str "Email verified for: " user-id))
   (-update :users {:email_verified is-email-verified
                    :last_change last_change}
            :users/where {:id user-id}))

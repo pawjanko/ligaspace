@@ -1,9 +1,11 @@
 (ns ligaspace.brain.core
+  (:gen-class)
   (:require
    [reitit.ring :as reitit-ring]
    [ring.adapter.jetty :refer [run-jetty]]
    [muuntaja.core :as m]
    [reitit.ring.middleware.muuntaja :as muuntaja]
+   [ligaspace.brain.keycloak_sync]
    [mount.core :as mount]
    [reitit.ring.middleware.multipart :as multipart]
    [taoensso.timbre :as timbre :refer [info]]
@@ -15,8 +17,8 @@
 (defn index-handler
   [_request]
   {:status 200
-   :body {:foo "foo"
-          :bar 2}})
+   :body   {:foo "foo"
+            :bar 2}})
 
 
 (defn jetty-conf
@@ -32,23 +34,25 @@
   (reitit-ring/ring-handler
    (reitit-ring/router
     [["/foo" {:get {:handler index-handler}}]
-     ["/profile-picture" {:post {:handler media-images/upload-profile-picture
-                                 :parameters {:multipart {}}}
+     ["/profile-picture" {:post       {:handler    media-images/upload-profile-picture
+                                       :parameters {:multipart {}}}
                           :middleware [multipart/multipart-middleware]}]]
-    {:data {:muuntaja m/instance
+    {:data {:muuntaja   m/instance
             :middleware [muuntaja/format-middleware]}})
    (reitit-ring/routes
     (reitit-ring/create-default-handler))
    {:middleware [wrap-reload]}))
 
 (mount/defstate jetty-server
-  :start (run-jetty #'app {:port 3000
-                           :join? false
+  :start (run-jetty #'app {:port         3000
+                           :join?        false
                            :configurator jetty-conf})
   :stop (.stop jetty-server))
 
 (defn -main [& args]
   (mount/start #'ligaspace.brain.keycloak_sync/keycloak-sync
                #'ligaspace.brain.core/jetty-server))
+;; (mount/start)
+  ;; )
 
 

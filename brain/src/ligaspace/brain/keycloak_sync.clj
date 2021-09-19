@@ -57,9 +57,6 @@
     [[ch-register ch-validate-email] conn]))
 
 
-(-start-sync)
-
-
 (defn -stop-sync
   [[[ch1 ch2] conn]]
   (rmq/close ch1)

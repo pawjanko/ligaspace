@@ -2,7 +2,7 @@
   :description "FIXME: write description"
   :url "http://example.com/FIXME"
   :license {:name "EPL-2.0 OR GPL-2.0-or-later WITH Classpath-exception-2.0"
-            :url "https://www.eclipse.org/legal/epl-2.0/"}
+            :url  "https://www.eclipse.org/legal/epl-2.0/"}
   :dependencies [[org.clojure/clojure "1.10.1"]
                  [ring "1.9.4"]
                  [ring/ring-defaults "0.3.3"]
@@ -22,12 +22,13 @@
                  [com.amazonaws/aws-java-sdk-core "1.11.968"]
                  [com.amazonaws/aws-java-sdk-s3 "1.11.968"]]
   :plugins [[migratus-lein "0.7.3"]]
+  :profiles {:uberjar {:aot :all}}
   :repl-options {:init-ns ligaspace.brain.core}
   :main ligaspace.brain.core
-  :migratus {:store :database ; TODO change this config
+  :migratus {:store         :database ; TODO change this config
              :migration-dir "migrations"
-             :db {:classname "org.postgresql.Driver"
-                  :subprotocol "postgres"
-                  :subname "//localhost/ligaspace"
-                  :user "postgres"
-                  :password "postgres"}})
+             :db            {:classname   "org.postgresql.Driver"
+                             :subprotocol "postgres"
+                             :subname     "//localhost/ligaspace"
+                             :user        "postgres"
+                             :password    "postgres"}})
