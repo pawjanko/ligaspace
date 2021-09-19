@@ -10,8 +10,8 @@
   (info (str "Creating user: " (:id user)))
   (db/insert :users user))
 
-(defn update-email-verified [user-id is-email-verified last_change]
+(defn update-email-verified [user-id is-email-verified last-change]
   (info (str "Email verified for: " user-id))
   (db/update :users {:email_verified is-email-verified
-                     :last_change    last_change}
+                     :last_change    last-change}
              :users/where {:id user-id}))
