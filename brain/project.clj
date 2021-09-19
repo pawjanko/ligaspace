@@ -8,7 +8,10 @@
                  [ring/ring-defaults "0.3.3"]
                  [metosin/reitit "0.5.15"]
                  [metosin/muuntaja "0.6.8"]
-                 [oksql "1.3.2"]
+                 [oksql "1.3.2" :exclusions [org.postgresql/postgresql
+                                             org.clojure/java.jdbc]]
+                 [org.postgresql/postgresql "42.2.23"]
+                 [org.clojure/java.jdbc "0.7.12"]
                  [com.taoensso/timbre "5.1.2"]
                  [com.fzakaria/slf4j-timbre "0.3.21"]
                  [migratus "1.3.5"]
@@ -20,7 +23,8 @@
                                                    com.amazonaws/amazon-kinesis-client
                                                    com.amazonaws/dynamodb-streams-kinesis-adapter]]
                  [com.amazonaws/aws-java-sdk-core "1.11.968"]
-                 [com.amazonaws/aws-java-sdk-s3 "1.11.968"]]
+                 [com.amazonaws/aws-java-sdk-s3 "1.11.968"]
+                 [hikari-cp "2.13.0"]]
   :plugins [[migratus-lein "0.7.3"]]
   :profiles {:uberjar {:aot :all}}
   :repl-options {:init-ns ligaspace.brain.core}
