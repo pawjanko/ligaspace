@@ -7,11 +7,10 @@
                  [ring "1.9.4"]
                  [ring/ring-defaults "0.3.3"]
                  [metosin/reitit "0.5.15"]
-                 [metosin/muuntaja "0.6.8"]
-                 [oksql "1.3.2" :exclusions [org.postgresql/postgresql
-                                             org.clojure/java.jdbc]]
+                 [metosin/muuntaja "0.6.8"]                 
                  [org.postgresql/postgresql "42.2.23"]
                  [org.clojure/java.jdbc "0.7.12"]
+                 [com.layerware/hugsql "0.5.1"]
                  [com.taoensso/timbre "5.1.2"]
                  [com.fzakaria/slf4j-timbre "0.3.21"]
                  [migratus "1.3.5"]

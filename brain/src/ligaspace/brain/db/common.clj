@@ -1,20 +1,28 @@
 (ns ligaspace.brain.db.common
   (:require
-   [taoensso.timbre :as timbre :refer [error]]
-   [oksql.core :as oksql]
-   [ligaspace.brain.db.config :as db-config])
-  (:refer-clojure :exclude [update]))
+   [hikari-cp.core :as cp]
+   [mount.core :as mount]))
 
 
-(defn query [& args]
-  (try (apply oksql/query (cons db-config/db-datasource args))
-       (catch Exception e (error e)))) ; TODO what about alerting & customizing message e.g. users were queried or teams
+(def -db-params {:username      "postgres"
+                 :password      "postgres"
+                 :port-number   5432
+                 :database-name "ligaspace"
+                 :server-name   "localhost"})
 
 
-(defn insert [& args]
-  (try (apply oksql/insert (cons db-config/db-datasource args))
-       (catch Exception e (error e)))) ; TODO what about alerting & customizing message e.g. users were queried or teams
-
-(defn update [& args]
-  (try (apply oksql/update (cons db-config/db-datasource args))
-       (catch Exception e (error e)))) ; TODO what about alerting & customizing message e.g. users were queried or teams
+(mount/defstate datasource
+  :start (let [params     (merge -db-params {:auto-commit        true
+                                             :read-only          false
+                                             :adapter            "postgresql"
+                                             :connection-timeout 30000
+                                             :validation-timeout 5000
+                                             :idle-timeout       600000
+                                             :max-lifetime       1800000
+                                             :minimum-idle       10
+                                             :maximum-pool-size  10
+                                             :pool-name          "db-pool"
+                                             :register-mbeans    false})
+               datasource (cp/make-datasource params)]
+           {:datasource datasource})
+  :stop (cp/close-datasource (:datasource datasource)))

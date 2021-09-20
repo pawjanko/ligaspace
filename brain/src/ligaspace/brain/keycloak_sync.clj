@@ -18,12 +18,12 @@
       (rename-keys {:userId :id})
       (update :id #(java.util.UUID/fromString %))
       (assoc :username (get-in message [:details :username]))
-      (assoc :first_name (get-in message [:details :first_name]))
-      (assoc :last_name (get-in message [:details :last_name]))
+      (assoc :first-name (get-in message [:details :first_name]))
+      (assoc :last-name (get-in message [:details :last_name]))
       (assoc :email (get-in message [:details :email]))
-      (assoc :profile_picture_url nil)
-      (assoc :email_verified false)
-      (assoc :last_change (java.sql.Timestamp/from (t/now)))))
+      (assoc :profile-picture-url nil)
+      (assoc :email-verified false)
+      (assoc :last-change (java.sql.Timestamp/from (t/now)))))
 
 
 (defn -message-handler
@@ -50,8 +50,8 @@
         qname-register "KK.EVENT.CLIENT.LIGASPACE.SUCCESS.ligaspace.REGISTER"
         qname-validate-email "KK.EVENT.CLIENT.LIGASPACE.SUCCESS.ligaspace.VERIFY_EMAIL"] ; TODO what about update event?
 
-    (info (format "Connected. Channel id: %d" (.getChannelNumber ch-register)))
-    (info (format "Connected. Channel id: %d" (.getChannelNumber ch-validate-email)))
+    (info (format "Connected ch-register. Channel id: %d" (.getChannelNumber ch-register)))
+    (info (format "Connected ch-validate-email. Channel id: %d" (.getChannelNumber ch-validate-email)))
     (lc/subscribe ch-register qname-register -message-handler {:auto-ack true})
     (lc/subscribe ch-validate-email qname-validate-email -message-handler-validate-email {:auto-ack true})
     [[ch-register ch-validate-email] conn]))

@@ -6,7 +6,7 @@
    [muuntaja.core :as m]
    [reitit.ring.middleware.muuntaja :as muuntaja]
    [ligaspace.brain.keycloak_sync]
-   [ligaspace.brain.db.config]
+   [ligaspace.brain.db.common]
    [mount.core :as mount]
    [reitit.ring.middleware.multipart :as multipart]
    [taoensso.timbre :as timbre :refer [info]]
@@ -51,7 +51,7 @@
   :stop (.stop jetty-server))
 
 (defn -main [& args]
-  (mount/start #'ligaspace.brain.db.config/db-datasource
+  (mount/start #'ligaspace.brain.db.common/datasource
                #'ligaspace.brain.keycloak_sync/keycloak-sync
                #'ligaspace.brain.core/jetty-server))
 
