@@ -18,7 +18,7 @@
   (let [js-keycloak-config (clj->js keycloak-config)
         keycloak-obj (keycloak-js js-keycloak-config)]
     (-> keycloak-obj
-        (.init #js {"onLoad" "login-required"
+        (.init #js {"onLoad"           "login-required"
                     "checkLoginIframe" false})
         (.success (fn [authenticated]
                     (when authenticated
