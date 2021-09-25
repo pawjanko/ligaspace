@@ -1,4 +1,6 @@
 (ns ligaspace.core
+  (:use
+   [jayq.core :only [$]])
   (:require
    [reagent.dom :as rdom]
    [re-frame.core :as re-frame]
@@ -23,4 +25,5 @@
   (routes/start!)
   (re-frame/dispatch-sync [::events/initialize-db])
   (dev-setup)
-  (mount-root))
+  (mount-root)
+  (.sticky ($ :.ui.sticky) {:context "#context" :observeChanges true}))
