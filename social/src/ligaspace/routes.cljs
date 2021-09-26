@@ -10,9 +10,10 @@
 
 (def routes
   (atom
-   ["/" {""        :home ; TODO should redirect to /leagues
-         "leagues" :leagues}    
-    ]))
+   ["/" {"leagues" :leagues
+         "teams"   :teams
+         "profile" :profile
+         "settings" :settings}]))
 
 (defn parse
   [url]

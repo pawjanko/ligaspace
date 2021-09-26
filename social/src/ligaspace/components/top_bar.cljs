@@ -2,8 +2,37 @@
   (:use [jayq.core :only [$]])
   (:require
    [re-frame.core :as re-frame]
-   [reagent.core :as reagent]))
+   [reagent.core :as reagent]
+   [ligaspace.subs :as subs]))
 
+
+(defn -top-bar-device
+  [device active-panel]
+  [:div.ui.grid
+   [:div.column {:class (case device :tablet-computer "tablet computer only" :mobile "mobile only")}
+    [:div.row
+     [:div.ui.inverted.segment
+      [:div.ui.inverted.secondary.menu
+       [:a.item {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :teams])}
+        [:img.ui.image {:class (case device :tablet-computer "small" :mobile "tiny")
+                        :src "http://127.0.0.1:5000/static/LIGASPACE.svg"}]]
+       [:div.right.menu
+        [:a.item  {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :teams])
+                   :class    (when (= @active-panel :teams-panel) "active")}
+         [:i.user.friends.icon] (when (= device :tablet-computer) "ZESPOŁY")]
+        [:a.item {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :leagues])
+                  :class (when (= @active-panel :leagues-panel) "active")}
+         [:i.sitemap.icon] (when (= device :tablet-computer) "LIGI")]
+        [:div.ui.dropdown.item {:style {:min-width "7em"}}
+         [:img.ui.mini.rounded.image {:src "http://localhost:5000/static/profile.webp"}]
+         [:i.dropdown.icon]
+         [:div.menu
+          [:a.item {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :profile])
+                    :class (when (= @active-panel :profile-panel) "active")} "Profil"]
+          [:div.item {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :settings])
+                      :class (when (= @active-panel :settings-panel) "active")} "Ustawienia"]
+          [:div.divider]
+          [:div.item {:on-click #(re-frame/dispatch [:ligaspace.security.events/logout-user])} "Wyloguj"]]]]]]]]])
 
 (defn top-bar
   []
@@ -12,40 +41,9 @@
     (fn [] (.dropdown ($ :.ui.dropdown)))
     :reagent-render
     (fn []
-      [:div
-       [:div.ui.grid
-        [:div.column.tablet.computer.only
-         [:div.row
-          [:div.ui.inverted.segment
-           [:div.ui.inverted.secondary.menu
-            [:div.item
-             [:img.ui.small.image {:src "http://127.0.0.1:5000/static/LIGASPACE.svg"}]]
-            [:div.right.menu
-             [:a.item  [:i.user.friends.icon] "ZESPOŁY"]
-             [:a.active.item [:i.sitemap.icon] "LIGI"]
-             [:div.ui.right.dropdown.item ; TODO can be component
-              [:img.ui.mini.rounded.image {:src "http://localhost:5000/static/profile.webp"}]
-              [:i.dropdown.icon]
-              [:div.menu
-               [:div.item "Profil"]
-               [:div.item "Ustawienia"]
-               [:div.divider]
-               [:div.item {:on-click #(re-frame/dispatch [:ligaspace.security.events/logout-user])} "Wyloguj"]]]]]]]]]
-       [:div.ui.grid
-        [:div.column.mobile.only
-         [:div.row
-          [:div.ui.inverted.segment
-           [:div.ui.inverted.secondary.menu
-            [:div.item
-             [:img.ui.tiny.image {:src "http://127.0.0.1:5000/static/LIGASPACE.svg"}]]
-            [:div.right.menu
-             [:a.item  [:i.user.friends.icon]]
-             [:a.active.item [:i.sitemap.icon]]
-             [:div.ui.right.dropdown.mini.item ; TODO can be component
-              [:img.ui.mini.rounded.image {:src "http://localhost:5000/static/profile.webp"}]
-              ;; [:i.dropdown.icon]
-              [:div.menu
-               [:div.item "Profil"]
-               [:div.item "Ustawienia"]
-               [:div.divider]
-               [:div.item {:on-click #(re-frame/dispatch [:ligaspace.security.events/logout-user])} "Wyloguj"]]]]]]]]]])}))
+      (let [active-panel (re-frame/subscribe [::subs/active-panel])]
+        [:div
+         [-top-bar-device :tablet-computer active-panel]
+         [-top-bar-device :mobile active-panel]]))}))
+
+
