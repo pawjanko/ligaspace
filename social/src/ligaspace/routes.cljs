@@ -5,8 +5,6 @@
    [re-frame.core :as re-frame]
    [ligaspace.events :as events]))
 
-(defmulti panels identity)
-(defmethod panels :default [] [:div "No panel found for this route."])
 
 (def routes
   (atom

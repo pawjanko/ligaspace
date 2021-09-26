@@ -6,7 +6,7 @@
    [re-frame.core :as re-frame]
    [ligaspace.events :as events]
    [ligaspace.routes :as routes]
-   [ligaspace.views :as views]
+   [ligaspace.panels.main :refer [main-panel]]
    [ligaspace.config :as config]
    [ligaspace.security.events :as security-events]))
 
@@ -19,7 +19,7 @@
   (re-frame/clear-subscription-cache!)
   (let [root-el (.getElementById js/document "app")]
     (rdom/unmount-component-at-node root-el)
-    (rdom/render [views/main-panel] root-el)))
+    (rdom/render [main-panel] root-el)))
 
 (defn init []
   (routes/start!)

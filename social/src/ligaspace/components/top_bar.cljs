@@ -18,14 +18,10 @@
                         :src "http://127.0.0.1:5000/static/LIGASPACE.svg"}]]
        [:div.right.menu
         [:a.item  {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :teams])
-                   :class    (when (= @active-panel :teams-panel) "active")}
-         [:i.user.friends.icon] (when (= device :tablet-computer) "ZESPOŁY")]
+                   :class    (when (= @active-panel :teams-panel) "active")} [:i.user.friends.icon] (when (= device :tablet-computer) "ZESPOŁY")]
         [:a.item {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :leagues])
-                  :class (when (= @active-panel :leagues-panel) "active")}
-         [:i.sitemap.icon] (when (= device :tablet-computer) "LIGI")]
-        [:div.ui.dropdown.item {:style {:min-width "7em"}}
-         [:img.ui.mini.rounded.image {:src "http://localhost:5000/static/profile.webp"}]
-         [:i.dropdown.icon]
+                  :class (when (= @active-panel :leagues-panel) "active")} [:i.sitemap.icon] (when (= device :tablet-computer) "LIGI")]
+        [:div.ui.dropdown.item {:style {:min-width "7em"}} [:img.ui.mini.rounded.image {:src "http://localhost:5000/static/profile.webp"}] [:i.dropdown.icon]
          [:div.menu
           [:a.item {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :profile])
                     :class (when (= @active-panel :profile-panel) "active")} "Profil"]
