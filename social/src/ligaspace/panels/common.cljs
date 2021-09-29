@@ -1,23 +1,26 @@
 (ns ligaspace.panels.common
-  (:use
-   [jayq.core :only [$]])
-  (:require 
+  (:require
    [reagent.core :as reagent]
-   [ligaspace.components.top-bar :refer [top-bar]]))
+   [ligaspace.components.top-bar :refer [top-bar]]
+   [reagent.dom :as rdom]))
 
 
 (defmulti panels identity)
 
 
-(defn panel-template
-  [panel]
+(defn -sticky-top-bar []
   (reagent/create-class
    {:component-did-mount
-    (fn [] (.sticky ($ :.ui.sticky) (clj->js {:context "#context"})))
+    (fn [this] (.sticky (js/$ (rdom/dom-node this)) (clj->js {:context "#context"})))
     :reagent-render
     (fn []
-      [:div
-       [:div.ui.sticky
-        [top-bar]]
-       [:div#context {:style {:margin-top 100}}
-        [panel]]])}))
+      [:div.ui.sticky
+       [top-bar]])}))
+
+(defn panel-template
+  [panel]
+  (fn []
+    [:div
+     [-sticky-top-bar]
+     [:div#context {:style {:margin-top 200}}
+      [panel]]]))

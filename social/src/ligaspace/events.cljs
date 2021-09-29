@@ -8,7 +8,8 @@
  ::initialize-db
  (fn [_ [_ _]]
    {:db db/default-db
-    :fx [[:dispatch [:ligaspace.security.events/authenticate-user]]]}))
+    ;; :fx [[:dispatch [:ligaspace.security.events/authenticate-user]]]
+    }))
 
 
 (re-frame/reg-event-fx
@@ -19,4 +20,9 @@
 (re-frame/reg-event-fx
  ::set-active-panel
  (fn [{:keys [db]} [_ active-panel]]
-   {:db (assoc db :active-panel active-panel)}))
+   (let [effects {:db (assoc db :active-panel active-panel)}]
+     (case active-panel
+       :default-panel effects
+       (if (nil? (:user-info db))
+         (assoc effects :fx [[:dispatch [:ligaspace.security.events/authenticate-user]]])
+         effects)))))

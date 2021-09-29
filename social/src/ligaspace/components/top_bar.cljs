@@ -1,13 +1,31 @@
 (ns ligaspace.components.top-bar
-  (:use [jayq.core :only [$]])
   (:require
    [re-frame.core :as re-frame]
    [reagent.core :as reagent]
-   [ligaspace.subs :as subs]))
+   [reagent.dom :as rdom]
+   [ligaspace.subs :as subs]
+   [ligaspace.security.subs :as security-subs]))
 
+
+(defn -drop-down
+  [active-panel]
+  (reagent/create-class
+   {:component-did-mount
+    (fn [this]
+      (.dropdown (js/$ (rdom/dom-node this))))
+    :reagent-render
+    (fn [active-panel]
+      [:div.ui.dropdown.item {:style {:min-width "7em"}} [:img.ui.mini.rounded.image {:src "http://localhost:5000/static/profile.webp"}] [:i.dropdown.icon]
+       [:div.menu
+        [:a.item {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :profile])
+                  :class (when (= @active-panel :profile-panel) "active")} "Profil"]
+        [:div.item {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :settings])
+                    :class (when (= @active-panel :settings-panel) "active")} "Ustawienia"]
+        [:div.divider]
+        [:div.item {:on-click #(re-frame/dispatch [:ligaspace.security.events/logout-user])} "Wyloguj"]]])}))
 
 (defn -top-bar-device
-  [device active-panel]
+  [device active-panel user-info]
   [:div.ui.grid
    [:div.column {:class (case device :tablet-computer "tablet computer only" :mobile "mobile only")}
     [:div.row
@@ -16,30 +34,29 @@
        [:a.item {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :teams])}
         [:img.ui.image {:class (case device :tablet-computer "small" :mobile "tiny")
                         :src "http://127.0.0.1:5000/static/LIGASPACE.svg"}]]
-       [:div.right.menu
-        [:a.item  {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :teams])
-                   :class    (when (= @active-panel :teams-panel) "active")} [:i.user.friends.icon] (when (= device :tablet-computer) "ZESPOŁY")]
-        [:a.item {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :leagues])
-                  :class (when (= @active-panel :leagues-panel) "active")} [:i.sitemap.icon] (when (= device :tablet-computer) "LIGI")]
-        [:div.ui.dropdown.item {:style {:min-width "7em"}} [:img.ui.mini.rounded.image {:src "http://localhost:5000/static/profile.webp"}] [:i.dropdown.icon]
-         [:div.menu
-          [:a.item {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :profile])
-                    :class (when (= @active-panel :profile-panel) "active")} "Profil"]
-          [:div.item {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :settings])
-                      :class (when (= @active-panel :settings-panel) "active")} "Ustawienia"]
-          [:div.divider]
-          [:div.item {:on-click #(re-frame/dispatch [:ligaspace.security.events/logout-user])} "Wyloguj"]]]]]]]]])
+       (if (not (nil? @user-info))
+         [:div.right.menu
+          [:a.item  {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :teams])
+                     :class    (when (= @active-panel :teams-panel) "active")} [:i.user.friends.icon] (when (= device :tablet-computer) "ZESPOŁY")]
+          [:a.item {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :leagues])
+                    :class (when (= @active-panel :leagues-panel) "active")} [:i.sitemap.icon] (when (= device :tablet-computer) "LIGI")]
+          [-drop-down active-panel]]
+         [:div.right.menu
+          [:div.item
+           [:button.ui.compact.button "Zaloguj"]]
+          [:div.item
+           [:button.ui.compact.primary.button "Zarejestruj"]]])]]]]])
+
+
+
 
 (defn top-bar
   []
-  (reagent/create-class
-   {:component-did-mount
-    (fn [] (.dropdown ($ :.ui.dropdown)))
-    :reagent-render
+  (let [active-panel (re-frame/subscribe [::subs/active-panel])
+        user-info (re-frame/subscribe [::security-subs/user-info])]
     (fn []
-      (let [active-panel (re-frame/subscribe [::subs/active-panel])]
-        [:div
-         [-top-bar-device :tablet-computer active-panel]
-         [-top-bar-device :mobile active-panel]]))}))
+      [:div
+       [-top-bar-device :tablet-computer active-panel user-info]
+       [-top-bar-device :mobile active-panel user-info]])))
 
 

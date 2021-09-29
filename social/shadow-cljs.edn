@@ -10,8 +10,7 @@
   [binaryage/devtools "1.0.3"]
   [re-frisk "1.5.1"]
   [mount "0.1.16"]
-  [com.taoensso/timbre "5.1.2"]
-  [jayq "2.5.4"]]
+  [com.taoensso/timbre "5.1.2"]]
 
  :dev-http
  {8280 "resources/public"
