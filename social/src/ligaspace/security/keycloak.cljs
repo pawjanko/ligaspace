@@ -4,6 +4,7 @@
    [taoensso.timbre :as timbre :refer-macros [debug info error]]
    [ligaspace.security.tokentimer :as tokentimer] ; TODO interval wtf?
    [ligaspace.config :as config]
+  ;;  [ligaspace.state.common.security.events :as security-events]
    ["keycloak-js" :as keycloak-js]))
 
 ; TODO cleanup here a little bit
@@ -27,7 +28,7 @@
                           (.success (fn [user-info]
                                       (when config/debug?
                                         (info "User token is " (.-token keycloak-obj)))
-                                      (re-frame/dispatch [:ligaspace.security.events/set-user-info
+                                      (re-frame/dispatch [:ligaspace.state.common.security.events/set-user-info
                                                           (merge {:token (.-token keycloak-obj)}
                                                                  (js->clj user-info :keywordize-keys true))])))))))
         (.error (fn []
@@ -45,5 +46,5 @@
         (.updateToken 180)
         (.success (fn [refreshed]
                     (when refreshed
-                      (re-frame/dispatch [:ligaspace.security.events/token-to-update-save  (.-token kc)]))))
+                      (re-frame/dispatch [:ligaspace.state.common.security.events/token-to-update-save  (.-token kc)]))))
         (.error (fn [] (.logout kc))))))

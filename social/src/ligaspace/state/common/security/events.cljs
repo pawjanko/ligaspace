@@ -1,4 +1,4 @@
-(ns ligaspace.security.events
+(ns ligaspace.state.common.security.events
   (:require [re-frame.core :as re-frame]
             [ligaspace.security.keycloak :as kc]
             [ligaspace.config :as config]))

@@ -3,8 +3,10 @@
    [re-frame.core :as re-frame]
    [reagent.core :as reagent]
    [reagent.dom :as rdom]
-   [ligaspace.subs :as subs]
-   [ligaspace.security.subs :as security-subs]))
+   [ligaspace.state.common.navigation.subs :as nav-subs]
+   [ligaspace.state.common.security.subs :as security-subs]
+   [ligaspace.state.common.navigation.events :as nav-events]
+   [ligaspace.state.common.security.events :as security-events]))
 
 
 (defn -drop-down
@@ -17,12 +19,12 @@
     (fn [active-panel]
       [:div.ui.dropdown.item {:style {:min-width "7em"}} [:img.ui.mini.rounded.image {:src "http://localhost:5000/static/profile.webp"}] [:i.dropdown.icon]
        [:div.menu
-        [:a.item {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :profile])
+        [:a.item {:on-click #(re-frame/dispatch [::nav-events/navigate :profile])
                   :class (when (= @active-panel :profile-panel) "active")} "Profil"]
-        [:div.item {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :settings])
+        [:div.item {:on-click #(re-frame/dispatch [::nav-events/navigate :settings])
                     :class (when (= @active-panel :settings-panel) "active")} "Ustawienia"]
         [:div.divider]
-        [:div.item {:on-click #(re-frame/dispatch [:ligaspace.security.events/logout-user])} "Wyloguj"]]])}))
+        [:div.item {:on-click #(re-frame/dispatch [::security-events/logout-user])} "Wyloguj"]]])}))
 
 (defn -top-bar-device
   [device active-panel user-info]
@@ -31,14 +33,14 @@
     [:div.row
      [:div.ui.inverted.segment
       [:div.ui.inverted.secondary.menu
-       [:a.item {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :teams])}
+       [:a.item {:on-click #(re-frame/dispatch [::nav-events/navigate :teams])}
         [:img.ui.image {:class (case device :tablet-computer "small" :mobile "tiny")
                         :src "http://127.0.0.1:5000/static/LIGASPACE.svg"}]]
        (if (not (nil? @user-info))
          [:div.right.menu
-          [:a.item  {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :teams])
+          [:a.item  {:on-click #(re-frame/dispatch [::nav-events/navigate :teams])
                      :class    (when (= @active-panel :teams-panel) "active")} [:i.user.friends.icon] (when (= device :tablet-computer) "ZESPOŁY")]
-          [:a.item {:on-click #(re-frame/dispatch [:ligaspace.events/navigate :leagues])
+          [:a.item {:on-click #(re-frame/dispatch [::nav-events/navigate :leagues])
                     :class (when (= @active-panel :leagues-panel) "active")} [:i.sitemap.icon] (when (= device :tablet-computer) "LIGI")]
           [-drop-down active-panel]]
          [:div.right.menu
@@ -52,7 +54,7 @@
 
 (defn top-bar
   []
-  (let [active-panel (re-frame/subscribe [::subs/active-panel])
+  (let [active-panel (re-frame/subscribe [::nav-subs/active-panel])
         user-info (re-frame/subscribe [::security-subs/user-info])]
     (fn []
       [:div

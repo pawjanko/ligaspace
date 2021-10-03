@@ -1,4 +1,4 @@
-(ns ligaspace.subs
+(ns ligaspace.state.common.subs
   (:require
    [re-frame.core :as re-frame]))
 
@@ -7,7 +7,3 @@
  (fn [db]
    (:name db)))
 
-(re-frame/reg-sub
- ::active-panel
- (fn [db _]
-   (:active-panel db)))

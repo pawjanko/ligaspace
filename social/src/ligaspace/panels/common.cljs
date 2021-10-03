@@ -22,5 +22,5 @@
   (fn []
     [:div
      [-sticky-top-bar]
-     [:div#context {:style {:margin-top 200}}
+     [:div#context {:style {:margin-top 150}}
       [panel]]]))

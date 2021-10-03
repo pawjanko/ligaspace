@@ -2,11 +2,12 @@
   (:require
    [reagent.dom :as rdom]
    [re-frame.core :as re-frame]
-   [ligaspace.events :as events]
+   [ligaspace.state.common.events :as init-events]
+   [ligaspace.state.common.navigation.events]   
    [ligaspace.routes :as routes]
    [ligaspace.panels.main :refer [main-panel]]
    [ligaspace.config :as config]
-   [ligaspace.security.events :as security-events]))
+   [ligaspace.state.common.security.events :as security-events]))
 
 
 (defn dev-setup []
@@ -21,6 +22,6 @@
 
 (defn init []
   (routes/start!)
-  (re-frame/dispatch-sync [::events/initialize-db])
+  (re-frame/dispatch-sync [::init-events/initialize-db])
   (dev-setup)
   (mount-root))

@@ -1,6 +1,6 @@
 (ns ligaspace.panels.main
   (:require
-   [ligaspace.subs :as subs]
+   [ligaspace.state.common.navigation.subs :as nav-subs]
    [re-frame.core :as re-frame]
    [ligaspace.panels.common :refer [panels]]
    [ligaspace.panels.leagues]
@@ -11,5 +11,5 @@
 
 
 (defn main-panel []
-  (let [active-panel (re-frame/subscribe [::subs/active-panel])]
+  (let [active-panel (re-frame/subscribe [::nav-subs/active-panel])]
     (panels @active-panel)))

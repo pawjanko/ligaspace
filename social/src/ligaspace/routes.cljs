@@ -3,7 +3,7 @@
    [bidi.bidi :as bidi]
    [pushy.core :as pushy]
    [re-frame.core :as re-frame]
-   [ligaspace.events :as events]))
+   [ligaspace.state.common.navigation.events :as nav-events]))
 
 
 (def routes
@@ -24,7 +24,7 @@
 (defn dispatch
   [route]
   (let [panel (keyword (str (name (:handler route)) "-panel"))]
-    (re-frame/dispatch [::events/set-active-panel panel])))
+    (re-frame/dispatch [::nav-events/set-active-panel panel])))
 
 (defonce history
   (pushy/pushy dispatch parse))
