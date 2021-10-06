@@ -12,7 +12,9 @@
 (re-frame/reg-event-fx
  ::authenticate-user ; TODO maybe it can be reg-fx
  (fn [{:keys [db]} [_ _]]
-   {:db (assoc db :kc (kc/init-and-authenticate config/keycloak-config))}))
+   (if (nil? (:user-info db))
+     {:db (assoc db :kc (kc/init-and-authenticate config/keycloak-config))}
+     {:db db})))
 
 (re-frame/reg-event-fx
  ::logout-user ; TODO maybe it can be reg-fx

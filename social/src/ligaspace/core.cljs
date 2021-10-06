@@ -7,6 +7,7 @@
    [ligaspace.routes :as routes]
    [ligaspace.panels.main :refer [main-panel]]
    [ligaspace.config :as config]
+   [day8.re-frame.http-fx]
    [ligaspace.state.common.security.events :as security-events]))
 
 

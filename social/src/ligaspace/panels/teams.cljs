@@ -1,6 +1,9 @@
 (ns ligaspace.panels.teams
   (:require
-   [ligaspace.panels.common :refer [panel-template panels]]))
+   [ligaspace.panels.common :refer [panel-template panels]]
+   [ligaspace.state.common.teams.subs :as teams-subs]
+   [ligaspace.state.common.navigation.subs :as foo]
+   [re-frame.core :as re-frame]))
 
 
 (def -team-card-styles
@@ -22,40 +25,33 @@
    [:div.content
     [:a.header {:href "#"} "Loading..."]]])
 
-(defn -team []
+(defn -team [picture-url name]
   [:div.ui.card -team-card-styles
    [:a.image
     {:href "#"}
-    [:img {:src "http://localhost:5000/static/profile.webp"}]]
+    [:img {:src picture-url}]]
    [:div.content
-    [:a.header {:href "#"} "Steve Jobes"]]])
-
+    [:a.header {:href (str "/teams/" name)} name]]]) ;; TODO
 
 (defn -teams []
-  [:div.ui.three.cards
-   {:style {:margin-top 30}}
-   [-new-team]
-   [-loading-team]
-   [-team]
-   [-team]
-   [-team]
-   [-team]
-   [-team]
-   [-team]])
+  (let [loading (re-frame/subscribe [::teams-subs/is-loading])
+        items (re-frame/subscribe [::teams-subs/items?])]
+    (fn []
+      [:div.ui.three.cards
+       {:style {:margin-top 30}}
+       [-new-team]
+       (when @loading [-loading-team])
+       (for [item @items] ^{:key item}
+            [-team (:picture-url item) (:name item)])])))
 
 (defn teams-panel []
   [panel-template
    (fn []
      [:div
-      [:div.ui.stackable.one.column.grid.centered.container
+      [:div.ui.stackable.one.column.grid.container
        [:div.column
         [:h1.ui.header [:i.user.friends.icon]
          [:div.content "Zespoły"]]]
        [-teams]]])])
+
 (defmethod panels :teams-panel [] [teams-panel])
-
-
-
-#_(def to-delete [:h5 "Team name"]
-    [:div.ui.fluid.input
-     [:input {:placeholder "Search...", :type "text"}]])

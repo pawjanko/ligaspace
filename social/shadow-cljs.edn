@@ -10,7 +10,9 @@
   [binaryage/devtools "1.0.3"]
   [re-frisk "1.5.1"]
   [mount "0.1.16"]
-  [com.taoensso/timbre "5.1.2"]]
+  [com.taoensso/timbre "5.1.2"]
+  [day8.re-frame/http-fx "0.2.3"]
+  [cljs-ajax "0.7.5"]]
 
  :dev-http
  {8280 "resources/public"
