@@ -7,7 +7,7 @@
                  [ring "1.9.4"]
                  [ring/ring-defaults "0.3.3"]
                  [metosin/reitit "0.5.15"]
-                 [metosin/muuntaja "0.6.8"]                 
+                 [metosin/muuntaja "0.6.8"]
                  [org.postgresql/postgresql "42.2.23"]
                  [org.clojure/java.jdbc "0.7.12"]
                  [com.layerware/hugsql "0.5.1"]
@@ -23,7 +23,10 @@
                                                    com.amazonaws/dynamodb-streams-kinesis-adapter]]
                  [com.amazonaws/aws-java-sdk-core "1.11.968"]
                  [com.amazonaws/aws-java-sdk-s3 "1.11.968"]
-                 [hikari-cp "2.13.0"]]
+                 [hikari-cp "2.13.0"]
+                 [ring-cors "0.1.13"]
+                 [ovotech/ring-jwt "2.2.1"]]
+
   :plugins [[migratus-lein "0.7.3"]]
   :profiles {:uberjar {:aot :all}}
   :repl-options {:init-ns ligaspace.brain.core}
