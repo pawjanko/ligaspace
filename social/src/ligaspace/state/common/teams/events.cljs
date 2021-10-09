@@ -3,27 +3,45 @@
             [ajax.json :as json]))
 
 
+(defn- auth-header
+  [db]
+  {:Authorization (str "Bearer " (-> db
+                                     (:user-info)
+                                     (:token)))})
+
+
+
+
+
+
 (re-frame/reg-event-fx
  ::fetch-teams
  (fn [{:keys [db]} [_ _]]
    {:http-xhrio {:method          :get
-                 :uri             "http://localhost:3000/foo"  ;; evaluates to "api/articles/"
-                    ;;  :params          params                 ;; include params in the request
-                ;;  :headers         (auth-header db)       ;; get and pass user token obtained during login
-                 :response-format (json/json-response-format {:keywords? true}) ;; json response and all keys to keywords
-                 :on-success      [::fetch-teams-success] ;; trigger get-articles-success event
-                 :on-failure      [::fetch-teams-failure]} ;; trigger api-request-error with :get-articles
-    }))
+                 :uri             "http://localhost:3000/teams"
+                 :headers         (auth-header db)
+                 :response-format (json/json-response-format {:keywords? true})
+                 :on-success      [::fetch-teams-success]
+                 :on-failure      [::fetch-teams-failure]
+                 :timeout 10000}
+    :db (-> db
+            (assoc-in [:entities :teams] [])
+            (assoc-in [:failure :teams-panel] false)
+            (assoc-in [:loading :teams-panel] true))}))
 
 
 (re-frame/reg-event-db
  ::fetch-teams-success
  (fn [db [_ result]]
-   (assoc db :success-http-result result)))
+   (-> db
+       (assoc-in [:entities :teams] result)
+       (assoc-in [:failure :teams-panel] false)
+       (assoc-in [:loading :teams-panel] false))))
 
 
 (re-frame/reg-event-db
  ::fetch-teams-failure
- (fn [db [_ result]]
-    ;; result is a map containing details of the failure
-   (assoc db :failure-http-result result)))
+ (fn [db [_ _]]
+   (-> db
+       (assoc-in [:failure :teams-panel] true)
+       (assoc-in [:loading :teams-panel] false))))

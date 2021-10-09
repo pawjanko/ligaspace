@@ -15,10 +15,9 @@
 (re-frame/reg-event-fx
  ::set-active-panel
  (fn [{:keys [db]} [_ active-panel]]
-   (let [effects {:db (assoc db :active-panel active-panel)
-                  :fx [[:dispatch [::security-events/authenticate-user]]]}]
+   (let [effects {:db (assoc db :active-panel active-panel)}]
      (case active-panel
-       :teams-panel (update-in effects [:fx] conj [:dispatch [::teams-events/fetch-teams]])
+       :teams-panel (assoc effects :fx [[:dispatch [::security-events/authenticated-dispatch ::teams-events/fetch-teams]]])
        effects))))
 
 

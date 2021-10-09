@@ -4,17 +4,31 @@
             [ligaspace.config :as config]))
 
 
-(re-frame/reg-event-fx ; TODO change to reg-event-db
+(re-frame/reg-event-db
+ ::save-kc
+ (fn [db [_ kc]]
+   (assoc db :kc kc)))
+
+
+(re-frame/reg-fx
+ :authenticate-then-dispatch-fx
+ (fn [event-to-dispatch]
+   (re-frame/dispatch [::save-kc (kc/init-and-authenticate config/keycloak-config event-to-dispatch)])))
+
+
+(re-frame/reg-event-db
  ::set-user-info
- (fn [{:keys [db]} [_ user-info]]
-   {:db (assoc db :user-info (select-keys user-info [:token :sub]))}))
+ (fn [db [_ user-info]]
+   (assoc db :user-info (select-keys user-info [:token :sub]))))
 
 (re-frame/reg-event-fx
- ::authenticate-user ; TODO maybe it can be reg-fx
- (fn [{:keys [db]} [_ _]]
+ ::authenticated-dispatch
+(fn [{:keys [db]} [_ event-to-dispatch]]
    (if (nil? (:user-info db))
-     {:db (assoc db :kc (kc/init-and-authenticate config/keycloak-config))}
-     {:db db})))
+     {:db db
+      :authenticate-then-dispatch-fx event-to-dispatch}
+     {:db db
+      :fx [[:dispatch [event-to-dispatch]]]})))
 
 (re-frame/reg-event-fx
  ::logout-user ; TODO maybe it can be reg-fx

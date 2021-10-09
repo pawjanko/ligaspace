@@ -14,7 +14,7 @@
   (re-frame/dispatch [:token-to-update/start])) ; TODO is this dispatch necesarry?
 
 (defn init-and-authenticate
-  [keycloak-config]
+  [keycloak-config  event-to-dispatch]
   (debug "load keycloak with config " keycloak-config)
   (let [js-keycloak-config (clj->js keycloak-config)
         keycloak-obj (keycloak-js js-keycloak-config)]
@@ -30,10 +30,11 @@
                                         (info "User token is " (.-token keycloak-obj)))
                                       (re-frame/dispatch [:ligaspace.state.common.security.events/set-user-info
                                                           (merge {:token (.-token keycloak-obj)}
-                                                                 (js->clj user-info :keywordize-keys true))])))))))
+                                                                 (js->clj user-info :keywordize-keys true))])
+                                      (re-frame/dispatch [event-to-dispatch])))))))
         (.error (fn []
                   (error "Failed to initialize Keycloak")))) ; TODO should be redirect to Keycloak
-    (start-token-refresher)
+    (start-token-refresher) 
     keycloak-obj))
 
 

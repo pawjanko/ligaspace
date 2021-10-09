@@ -2,12 +2,12 @@
   (:require
    [ligaspace.panels.common :refer [panel-template panels]]
    [ligaspace.state.common.teams.subs :as teams-subs]
-   [ligaspace.state.common.navigation.subs :as foo]
+   [ligaspace.components.messages :refer [error-message]]
    [re-frame.core :as re-frame]))
 
 
 (def -team-card-styles
-  {:style {:max-width 170 :min-width 130}})
+  {:style {:max-width 170 :min-width 150}})
 
 (defn -new-team []
   [:div.ui.card -team-card-styles
@@ -23,7 +23,7 @@
     {:href "#"}
     [:img]]
    [:div.content
-    [:a.header {:href "#"} "Loading..."]]])
+    [:a.header {:href "#"} "Ładowanie..."]]])
 
 (defn -team [picture-url name]
   [:div.ui.card -team-card-styles
@@ -35,23 +35,28 @@
 
 (defn -teams []
   (let [loading (re-frame/subscribe [::teams-subs/is-loading])
-        items (re-frame/subscribe [::teams-subs/items?])]
+        items (re-frame/subscribe [::teams-subs/items])]
     (fn []
       [:div.ui.three.cards
-       {:style {:margin-top 30}}
        [-new-team]
        (when @loading [-loading-team])
        (for [item @items] ^{:key item}
             [-team (:picture-url item) (:name item)])])))
 
 (defn teams-panel []
-  [panel-template
-   (fn []
-     [:div
-      [:div.ui.stackable.one.column.grid.container
-       [:div.column
-        [:h1.ui.header [:i.user.friends.icon]
-         [:div.content "Zespoły"]]]
-       [-teams]]])])
+  (let [is-error (re-frame/subscribe [::teams-subs/is-teams-fetch-fail])]
+    [panel-template
+     (fn []
+       [:div
+        [:div.ui.stackable.one.column.grid.container
+         [:div.column
+          [:h1.ui.header {:style {:padding-bottom 30}}
+           [:i.user.friends.icon] [:div.content "Zespoły"]]
+          (when @is-error
+            [error-message "Nie udało się pobrać zespołów"
+             "Prosimy odświerzyć stornę, by spróbować ponownie"])]
+
+
+         [-teams]]])]))
 
 (defmethod panels :teams-panel [] [teams-panel])
