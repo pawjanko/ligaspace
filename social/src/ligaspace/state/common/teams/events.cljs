@@ -18,7 +18,7 @@
  ::fetch-teams
  (fn [{:keys [db]} [_ _]]
    {:http-xhrio {:method          :get
-                 :uri             "http://localhost:3000/teams"
+                 :uri             (str "http://localhost:3000/users/" (-> db (:user-info) (:sub)) "/teams")
                  :headers         (auth-header db)
                  :response-format (json/json-response-format {:keywords? true})
                  :on-success      [::fetch-teams-success]

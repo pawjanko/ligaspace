@@ -11,18 +11,10 @@
    [reitit.ring.middleware.multipart :as multipart]
    [taoensso.timbre :as timbre :refer [info]]
    [ligaspace.brain.media.images :as media-images]
-   [ring.middleware.reload :refer [wrap-reload]]
-   [ring.middleware.cors :refer [wrap-cors]]
-   [ring.middleware.jwt :as jwt])
+   [ligaspace.brain.middleware :refer [wrap-dev-cors wrap-jwt exception-middleware]])
   (:import [org.eclipse.jetty.server.handler StatisticsHandler]))
 
 
-(defn index-handler
-  [_request]
-  (info _request)
-  {:status 200
-   :body   {:foo "foo"
-            :bar 2}})
 
 
 (defn jetty-conf
@@ -37,22 +29,17 @@
 (def app
   (reitit-ring/ring-handler
    (reitit-ring/router
-    [["/teams" {:get {:handler index-handler}}]
+    [["/health-check" {:get {:handler (fn [_] {:status 200})}}]
+     ["/users" {:middleware [wrap-jwt]}
+      ["/:user-id/teams" {:get {:handler teams/fetch-teams-handler}}]]
      ["/profile-picture" {:post       {:handler    media-images/upload-profile-picture
                                        :parameters {:multipart {}}}
                           :middleware [multipart/multipart-middleware]}]]
     {:data {:muuntaja   m/instance
-            :middleware [muuntaja/format-middleware]}})
+            :middleware [muuntaja/format-middleware exception-middleware]}})
    (reitit-ring/routes
     (reitit-ring/create-default-handler))
-   {:middleware [wrap-reload
-                 #(wrap-cors %
-                             :access-control-allow-origin [#".*"] ; TODO change this
-                             :access-control-allow-methods [:get :post])
-                 #(jwt/wrap-jwt % {:reject-missing-token? true
-                                   :issuers               {"http://127.0.0.1:8080/auth/realms/LIGASPACE"
-                                                           {:alg :RS256
-                                                            :jwk-endpoint "http://127.0.0.1:8080/auth/realms/LIGASPACE/protocol/openid-connect/certs"}}})]}))
+   {:middleware [wrap-dev-cors]}))
 
 (mount/defstate jetty-server
   :start (run-jetty #'app {:port         3000
