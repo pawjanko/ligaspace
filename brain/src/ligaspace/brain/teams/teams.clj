@@ -7,7 +7,9 @@
   [_request]
   (validations/fetch-teams _request)
   {:status 200
-   :body   [{:name "Pogromcy Lewego"
+   :body   [{:name        "Pogromcy Lewego"
+             :picture-url "http://localhost:5000/static/profile.webp"}
+            {:name        "Pogromcy Lewego"
              :picture-url "http://localhost:5000/static/profile.webp"}]})
 
 

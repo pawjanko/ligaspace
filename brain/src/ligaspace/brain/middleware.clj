@@ -35,11 +35,17 @@
 
 
 (def exception-middleware
-  (let [default-msg "We have a problem and we are fixing it"]
+  (let [default-msg "We have a problem and we are fixing it"
+         ]
     (exception/create-exception-middleware
     (merge
      exception/default-handlers
-     {:error (partial handler default-msg)
+     {
+    ;;   :reitit.coercion/request-coercion (partial {} "Bad request!")
+
+    ;;   :reitit.coercion/response-coercion (partial handler "Bad request!")
+
+      :error (partial handler default-msg)
 
       ::exception (partial handler default-msg)
 

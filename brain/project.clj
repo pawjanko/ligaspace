@@ -25,8 +25,8 @@
                  [com.amazonaws/aws-java-sdk-s3 "1.11.968"]
                  [hikari-cp "2.13.0"]
                  [ring-cors "0.1.13"]
-                 [ovotech/ring-jwt "2.2.1"]]
-
+                 [ovotech/ring-jwt "2.2.1"]
+                 [borkdude/sci "0.2.7"]]
   :plugins [[migratus-lein "0.7.3"]]
   :profiles {:uberjar {:aot :all}}
   :repl-options {:init-ns ligaspace.brain.core}

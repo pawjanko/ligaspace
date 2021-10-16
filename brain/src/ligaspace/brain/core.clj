@@ -9,9 +9,12 @@
    [ligaspace.brain.db.common]
    [mount.core :as mount]
    [reitit.ring.middleware.multipart :as multipart]
-   [taoensso.timbre :as timbre :refer [info]]
    [ligaspace.brain.media.images :as media-images]
-   [ligaspace.brain.middleware :refer [wrap-dev-cors wrap-jwt exception-middleware]])
+   [ligaspace.brain.middleware :refer [wrap-dev-cors wrap-jwt exception-middleware]]
+   [ligaspace.brain.teams.teams :as teams]
+   [reitit.coercion.malli :as malli]
+   [reitit.ring.coercion :as rrc]
+   [ligaspace.brain.teams.validations :as teams-valid])
   (:import [org.eclipse.jetty.server.handler StatisticsHandler]))
 
 
@@ -29,14 +32,19 @@
 (def app
   (reitit-ring/ring-handler
    (reitit-ring/router
-    [["/health-check" {:get {:handler (fn [_] {:status 200})}}]
+    [["/health-check" {:get {:handler    (constantly (fn [_] {:status 200}))}}]
      ["/users" {:middleware [wrap-jwt]}
-      ["/:user-id/teams" {:get {:handler teams/fetch-teams-handler}}]]
-     ["/profile-picture" {:post       {:handler    media-images/upload-profile-picture
+      ["/:user-id/teams" {:get {:handler    teams/fetch-teams-handler
+                                :parameters teams-valid/fetch-teams-schema}}]]
+     #_["/profile-picture" {:post       {:handler    media-images/upload-profile-picture
                                        :parameters {:multipart {}}}
                           :middleware [multipart/multipart-middleware]}]]
     {:data {:muuntaja   m/instance
-            :middleware [muuntaja/format-middleware exception-middleware]}})
+            :middleware [muuntaja/format-middleware
+                         exception-middleware
+                         rrc/coerce-request-middleware]
+            :coercion (reitit.coercion.malli/create
+                       (assoc malli/default-options  :error-keys #{:humanized}))}}) ; TODO no all of endpoints should say about validation + humanized should be renamed/removed
    (reitit-ring/routes
     (reitit-ring/create-default-handler))
    {:middleware [wrap-dev-cors]}))
@@ -51,4 +59,9 @@
   (mount/start #'ligaspace.brain.db.common/datasource
                #'ligaspace.brain.keycloak_sync/keycloak-sync
                #'ligaspace.brain.core/jetty-server))
+
+
+(mount/stop #'ligaspace.brain.db.common/datasource
+             #'ligaspace.brain.keycloak_sync/keycloak-sync
+             #'ligaspace.brain.core/jetty-server)
 
