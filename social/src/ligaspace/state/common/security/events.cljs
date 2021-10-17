@@ -12,8 +12,8 @@
 
 (re-frame/reg-fx
  :authenticate-then-dispatch-fx
- (fn [event-to-dispatch]
-   (re-frame/dispatch [::save-kc (kc/init-and-authenticate config/keycloak-config event-to-dispatch)])))
+ (fn [events-to-dispatch]
+   (re-frame/dispatch [::save-kc (kc/init-and-authenticate config/keycloak-config events-to-dispatch)])))
 
 
 (re-frame/reg-event-db
@@ -23,12 +23,14 @@
 
 (re-frame/reg-event-fx
  ::authenticated-dispatch
-(fn [{:keys [db]} [_ event-to-dispatch]]
+(fn [{:keys [db]} [_ events-to-dispatch]]
    (if (nil? (:user-info db))
      {:db db
-      :authenticate-then-dispatch-fx event-to-dispatch}
+      :authenticate-then-dispatch-fx events-to-dispatch}
      {:db db
-      :fx [[:dispatch [event-to-dispatch]]]})))
+      :fx (reduce (fn [x y] (conj x [:dispatch y])) [] events-to-dispatch)})))
+
+#_(reduce (fn [x y] (conj x [:dispatch y])) [] [[:teams-events/fetch-teams :a] [:teams-events/fetch-teams :b :c]])
 
 (re-frame/reg-event-fx
  ::logout-user ; TODO maybe it can be reg-fx

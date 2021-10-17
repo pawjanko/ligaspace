@@ -5,21 +5,17 @@
    [ligaspace.state.common.teams.events :as teams-events]))
 
 
-
-
 (re-frame/reg-event-fx
  ::navigate
  (fn [_ [_ handler]]
    {:navigate handler}))
+
 
 (re-frame/reg-event-fx
  ::set-active-panel
  (fn [{:keys [db]} [_ active-panel]]
    (let [effects {:db (assoc db :active-panel active-panel)}]
      (case active-panel
-       :teams-panel (assoc effects :fx [[:dispatch [::security-events/authenticated-dispatch ::teams-events/fetch-teams]]])
+       :teams-panel (assoc effects :fx [[:dispatch [::security-events/authenticated-dispatch [[::teams-events/fetch-teams]]]]])
+       :create-team-panel (assoc effects :fx [[:dispatch [::security-events/authenticated-dispatch]]])
        effects))))
-
-
-
-
