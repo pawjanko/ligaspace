@@ -1,12 +1,12 @@
 (ns ligaspace.panels.not-found
   (:require
-   [ligaspace.panels.common :refer [panel-template panels]]))
+   [ligaspace.panels.common :refer [panels]]
+   [ligaspace.components.common :refer [top-bar-wrapper]]))
 
 
 (defn not-found-panel
   []
-  [panel-template
-   (fn []
-     [:div
-      [:h1 "NOT FOUND"]])])
+  [top-bar-wrapper
+   [:div
+    [:h1 "NOT FOUND"]]])
 (defmethod panels :default [] [not-found-panel])

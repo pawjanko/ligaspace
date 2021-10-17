@@ -1,11 +1,11 @@
 (ns ligaspace.panels.settings
   (:require
-   [ligaspace.panels.common :refer [panel-template panels]]))
+   [ligaspace.panels.common :refer [panels]]
+   [ligaspace.components.common :refer [top-bar-wrapper title-container-wrapper]]))
 
 
 (defn settings-panel []
-  [panel-template
-   (fn []
-     [:div
-      [:h1 "Settings"]])])
+  [top-bar-wrapper
+   [:div
+    [:h1 "Settings"]]])
 (defmethod panels :settings-panel [] [settings-panel])

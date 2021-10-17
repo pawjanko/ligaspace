@@ -2,12 +2,13 @@
   (:require
    [ligaspace.state.common.navigation.subs :as nav-subs]
    [re-frame.core :as re-frame]
-   [ligaspace.panels.common :refer [panels]]
    [ligaspace.panels.leagues]
    [ligaspace.panels.profile]
    [ligaspace.panels.teams]
+   [ligaspace.panels.create-team]
    [ligaspace.panels.settings]
-   [ligaspace.panels.not-found]))
+   [ligaspace.panels.not-found]
+   [ligaspace.panels.common :refer [panels]]))
 
 
 (defn main-panel []

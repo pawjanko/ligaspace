@@ -9,7 +9,8 @@
 (def routes
   (atom
    ["/" {"leagues" :leagues
-         "teams"   :teams
+         "teams" {"" :teams
+                  "/create" :create-team}
          "profile" :profile
          "settings" :settings}]))
 
