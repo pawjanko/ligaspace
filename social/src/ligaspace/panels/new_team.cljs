@@ -1,4 +1,4 @@
-(ns ligaspace.panels.create-team
+(ns ligaspace.panels.new-team
   (:require
    [ligaspace.panels.common :refer [panels]]
    [ligaspace.components.common :refer [top-bar-wrapper title-container-wrapper]]
@@ -11,7 +11,7 @@
 
 
 
-(defn create-team-panel []
+(defn new-team-panel []
   [top-bar-wrapper
    [title-container-wrapper {:bread-crumbs-config bread-crumbs-config
                              :title-icon :i.plus.icon
@@ -19,5 +19,5 @@
     [:div
      [:p "foo bar"]]]])
 
-(defmethod panels :create-team-panel [] [create-team-panel])
+(defmethod panels :new-team-panel [] [new-team-panel])
 

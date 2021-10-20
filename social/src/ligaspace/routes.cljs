@@ -10,7 +10,7 @@
   (atom
    ["/" {"leagues" :leagues
          "teams" {"" :teams
-                  "/create" :create-team}
+                  "/new" :new-team}
          "profile" :profile
          "settings" :settings}]))
 

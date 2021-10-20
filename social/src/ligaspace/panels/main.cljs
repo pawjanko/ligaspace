@@ -5,7 +5,7 @@
    [ligaspace.panels.leagues]
    [ligaspace.panels.profile]
    [ligaspace.panels.teams]
-   [ligaspace.panels.create-team]
+   [ligaspace.panels.new-team]
    [ligaspace.panels.settings]
    [ligaspace.panels.not-found]
    [ligaspace.panels.common :refer [panels]]))

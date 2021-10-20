@@ -12,7 +12,8 @@
   [mount "0.1.16"]
   [com.taoensso/timbre "5.1.2"]
   [day8.re-frame/http-fx "0.2.3"]
-  [cljs-ajax "0.7.5"]]
+  [cljs-ajax "0.7.5"]
+  [fork "2.4.2"]]
 
  :dev-http
  {8280 "resources/public"
