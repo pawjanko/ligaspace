@@ -9,8 +9,15 @@
   {:status 200
    :body   [{:name        "Pogromcy Lewego"
              :picture-url "http://localhost:5000/static/profile.webp"}
-            {:name        "Pogromcy Lewego"
+            {:name        "Pogromcy Prawego"
              :picture-url "http://localhost:5000/static/profile.webp"}]})
+
+
+(defn create-team-handler
+  [_request]
+  (validations/create-team _request)
+  {:status 201
+   :body "Pomyślnie utworzono drużynę"})
 
 
 

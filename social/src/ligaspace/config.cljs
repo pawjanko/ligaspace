@@ -13,4 +13,7 @@
       (assoc common-config :url "https://auth.ligaspace.com/"))))
 
 
+(def brain-url "http://localhost:3000/")
+
+
 (def refresh-token-tick-freq 30000)

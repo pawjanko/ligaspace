@@ -31,7 +31,6 @@
                                       (re-frame/dispatch [:ligaspace.state.common.security.events/set-user-info
                                                           (merge {:token (.-token keycloak-obj)}
                                                                  (js->clj user-info :keywordize-keys true))])
-                                      (println events-to-dispatch)
                                       (doall (map #(re-frame/dispatch %) events-to-dispatch))))))))
         (.error (fn []
                   (error "Failed to initialize Keycloak")))) ; TODO should be redirect to Keycloak

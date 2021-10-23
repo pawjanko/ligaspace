@@ -23,7 +23,7 @@
     [:div.ui.card (merge -team-card-styles
                          {:on-click on-click})
      [:div.content
-      [:a.header  "Stwórz zespół"]]
+      [:a.header  "Stwórz drużynę"]]
      [:a.image
       [:img {:style {:padding 30} :src "http://localhost:5000/static/plus-solid.svg"}]]]))
 
