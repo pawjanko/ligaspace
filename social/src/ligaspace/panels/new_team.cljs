@@ -6,7 +6,8 @@
    [fork.re-frame :as fork]
    [re-frame.core :as re-frame]
    [ligaspace.state.common.teams.events :as teams-events]
-   [ligaspace.components.forms :as forms]))
+   [ligaspace.components.forms :as forms]
+   [ligaspace.state.common.navigation.events :as nav-events]))
 
 
 
@@ -20,19 +21,25 @@
    #(re-frame/dispatch [::teams-events/create-team %])
    (fn [fork-data]
      [:div
+      [:p (:on-submit-server-message fork-data)]
       [forms/text-input {:name        :team-name
-                         :label       "Nazwa zespołu"
+                         :label       "Nazwa drużyny"
                          :placeholder "Nazwa Drużyny"
                          :type        "text"} fork-data]
       [forms/prefixed-text-input {:name         :team-handle
                                   :prefix-input "~"
-                                  :label        "Uchwyt zespołu"
+                                  :label        "Uchwyt drużyny"
                                   :placeholder  "nazwa-drużyny"
                                   :type         "text"} fork-data]
+      [:button.ui.button.secondary {:type "button"
+                                    :style    {:margin-top 30}
+                                  :disabled (:submitting? fork-data)
+                                  :on-click #(re-frame/dispatch [::nav-events/navigate :teams])} "Anuluj"]
+      
       [:button.ui.button.primary {:type     "submit"
-                                  :style {:margin-top 30}
-                                  :disabled (:submitting? fork-data)} [:i.plus.icon] "Stwórz drużynę"]
-      #_[:p (:on-submit-server-message fork-data)]])])
+                                  :style    {:margin-top 30}
+                                  :class    (when (:submitting? fork-data) "loading")
+                                  :disabled (:submitting? fork-data)} [:i.plus.icon] "Stwórz drużynę"]])])
 
 
 (defn new-team-panel []

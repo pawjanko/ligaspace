@@ -1,53 +1,72 @@
 (ns ligaspace.components.forms
-  (:require [fork.re-frame :as fork]))
+  (:require [fork.re-frame :as fork]
+            [ligaspace.state.common.teams.events :as teams-events]
+            [re-frame.core :as re-frame]))
 
 
 (def input-styling {:style {:margin-top 20 :margin-bottom 20}})
+
+
+(defn input-error-label
+  [error-msg]
+  [:div.ui.red.basic.label {:style {:margin-top    5
+                                    :margin-bottom 5}} error-msg])
 
 
 (defn text-input [{:keys [name label type placeholder]}
                   {:keys [values
                           handle-change
                           normalize-name
+                          path
+                          on-submit-server-message
                           handle-blur
                           submitting?]}]
-  [:div input-styling
-   [:h5 label]
-   [:div.ui.input
-    {:style {:width 330}}
-    [:input {:name        (normalize-name name)
-             :placeholder placeholder
-             :disabled    submitting?
-             :type        type
-             :value       (values name)
-             :on-change   handle-change
-             :on-blur     handle-blur}]]])
+  (let [errors (get on-submit-server-message name)
+        errors? (not (= (count errors) 0))]
+    [:div input-styling
+     [:h5 label]
+     [:div.field
+      [:div.ui.input (merge {:style {:width 330}} (when errors? {:class "error"}))
+       [:input {:name        (normalize-name name)
+                :placeholder placeholder
+                :disabled    submitting?
+                :type        type
+                :value       (values name)
+                :on-change   handle-change
+                :on-blur     handle-blur
+                :on-click    #(re-frame/dispatch [::teams-events/remove-input-error-msg path name])}]]]
+     (when errors?
+       [input-error-label (get errors 0)])]))
 
 
 (defn prefixed-text-input [{:keys [name prefix-input label placeholder type]}
                            {:keys [values
                                    handle-change
-                                   server-errors
                                    normalize-name
-                                   touched
+                                   path
                                    on-submit-server-message
                                    handle-blur
-                                   submitting?]}]  
-  [:div input-styling
-   [:h5 label]
-   #_(when (touched name))
-   #_[:p (touched name)]
-   [:p (get (get on-submit-server-message name) 0)]
-   #_[:p (get (get server-errors name) 1)]
-   [:div.ui.labeled.input
-    [:div.ui.label prefix-input]
-    [:input {:name        (normalize-name name)
-             :placeholder placeholder
-             :disabled    submitting?
-             :type        type
-             :value       (values name)
-             :on-change   handle-change
-             :on-blur     handle-blur}]]])
+                                   submitting?]}]
+  (let [errors (get on-submit-server-message name)
+        errors? (not (= (count errors) 0))]
+    [:div input-styling
+     [:h5 label]
+     [:div.field
+      [:div.ui.labeled.input (when errors? {:class "error"})
+       [:div.ui.label prefix-input]
+       [:input {:name        (normalize-name name)
+                :placeholder placeholder
+                :disabled    submitting?
+                :type        type
+                :value       (values name)
+                :on-change   handle-change
+                :on-blur     handle-blur
+                :on-click    #(re-frame/dispatch [::teams-events/remove-input-error-msg path name])}]]]
+     (when errors?
+       [input-error-label (get errors 0)])]))
+
+
+
 
 
 (defn form [form-id form-on-submit body-fn]

@@ -9,7 +9,7 @@
 
 
 (def teams-bread-crumbs [{:icon :i.user.friends.icon
-                          :name "Zespoły"
+                          :name "Drużyny"
                           :url  :teams}])
 
 (def bread-crumbs-config teams-bread-crumbs)
@@ -59,11 +59,11 @@
     [top-bar-wrapper
      [title-container-wrapper {:bread-crumbs-config bread-crumbs-config
                                :title-icon :i.user.friends.icon
-                               :title "Zespoły"}
+                               :title "Drużyny"}
       [:div
        (when @is-error
          [error-message
-          "Nie udało się pobrać zespołów"
+          "Nie udało się pobrać drużyn"
           "Prosimy odświerzyć stornę, by spróbować ponownie"])
        [-teams]]]]))
 

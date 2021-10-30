@@ -39,7 +39,7 @@
        (if (not (nil? @user-info))
          [:div.right.menu
           [:a.item  {:on-click #(re-frame/dispatch [::nav-events/navigate :teams])
-                     :class    (when (= @active-panel :teams-panel) "active")} [:i.user.friends.icon] (when (= device :tablet-computer) "ZESPOŁY")]
+                     :class    (when (= @active-panel :teams-panel) "active")} [:i.user.friends.icon] (when (= device :tablet-computer) "DRUŻYNY")]
           [:a.item {:on-click #(re-frame/dispatch [::nav-events/navigate :leagues])
                     :class (when (= @active-panel :leagues-panel) "active")} [:i.sitemap.icon] (when (= device :tablet-computer) "LIGI")]
           [-drop-down active-panel]]
