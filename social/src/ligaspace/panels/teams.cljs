@@ -19,7 +19,7 @@
   {:style {:max-width 170 :min-width 150}})
 
 (defn -new-team []
-  (let [on-click #(re-frame/dispatch [::nav-events/navigate :new-team])]
+  (let [on-click #(re-frame/dispatch [::nav-events/navigate [:new-team]])]
     [:div.ui.card (merge -team-card-styles
                          {:on-click on-click})
      [:div.content

@@ -1,8 +1,7 @@
 (ns ligaspace.state.common.teams.events
   (:require [re-frame.core :as re-frame]
             [ligaspace.state.common.utils :refer [xhr-default]]
-            [fork.re-frame :as fork]
-            #_[ligaspace.state.common.navigation.events :as nav-events]))
+            [fork.re-frame :as fork]))
 
 
 (re-frame/reg-event-fx
@@ -55,8 +54,8 @@
  (fn [{db :db} [_ path result]]
    {:db (-> db
             (fork/set-submitting path false)
-            (fork/set-server-message path "FOFODJLFDLSKJLKSDJF"))
-    :fx [[:navigate :teams]]}))
+            #_(fork/set-server-message path "FOFODJLFDLSKJLKSDJF")) ; TODO
+    :fx [[:navigate [:team :team-handle :xyz]]]}))
 
 
 

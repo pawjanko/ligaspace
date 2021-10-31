@@ -7,8 +7,8 @@
 
 (re-frame/reg-event-fx
  ::navigate
- (fn [_ [_ handler]]
-   {:navigate handler}))
+ (fn [_ [_ path-parts]]
+   {:navigate path-parts}))
 
 
 (re-frame/reg-event-fx
@@ -16,6 +16,9 @@
  (fn [{:keys [db]} [_ active-panel]]
    (let [effects {:db (assoc db :active-panel active-panel)}]
      (case active-panel
-       :teams-panel (assoc effects :fx [[:dispatch [::security-events/authenticated-dispatch [[::teams-events/fetch-teams]]]]])
-       :new-team-panel (assoc effects :fx [[:dispatch [::security-events/authenticated-dispatch]]])
+       :teams-panel (assoc effects
+                           :fx [[:dispatch [::security-events/authenticated-dispatch 
+                                            [[::teams-events/fetch-teams]]]]])
+       :new-team-panel (assoc effects 
+                              :fx [[:dispatch [::security-events/authenticated-dispatch]]])
        effects))))

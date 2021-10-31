@@ -10,7 +10,8 @@
   (atom
    ["/" {"leagues" :leagues
          "teams" {"" :teams
-                  "/new" :new-team}
+                  "/new" :new-team
+                  ["/" :team-handle] :team}
          "profile" :profile
          "settings" :settings}]))
 
@@ -32,7 +33,7 @@
 
 (defn navigate!
   [handler]
-  (pushy/set-token! history (url-for handler)))
+  (pushy/set-token! history (apply url-for handler)))
 
 (defn start!
   []
@@ -40,5 +41,5 @@
 
 (re-frame/reg-fx
  :navigate
- (fn [handler]
-   (navigate! handler)))
+ (fn [path-parts]
+   (navigate! path-parts)))

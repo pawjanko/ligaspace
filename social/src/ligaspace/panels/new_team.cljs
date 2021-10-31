@@ -20,8 +20,7 @@
    :new-team-form
    #(re-frame/dispatch [::teams-events/create-team %])
    (fn [fork-data]
-     [:div
-      [:p (:on-submit-server-message fork-data)]
+     [:div      
       [forms/text-input {:name        :team-name
                          :label       "Nazwa drużyny"
                          :placeholder "Nazwa Drużyny"
@@ -34,12 +33,14 @@
       [:button.ui.button.secondary {:type "button"
                                     :style    {:margin-top 30}
                                   :disabled (:submitting? fork-data)
-                                  :on-click #(re-frame/dispatch [::nav-events/navigate :teams])} "Anuluj"]
+                                  :on-click #(re-frame/dispatch [::nav-events/navigate [:teams]])} 
+       "Anuluj"]
       
       [:button.ui.button.primary {:type     "submit"
                                   :style    {:margin-top 30}
                                   :class    (when (:submitting? fork-data) "loading")
-                                  :disabled (:submitting? fork-data)} [:i.plus.icon] "Stwórz drużynę"]])])
+                                  :disabled (:submitting? fork-data)} [:i.plus.icon] 
+       "Stwórz drużynę"]])])
 
 
 (defn new-team-panel []

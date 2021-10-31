@@ -6,6 +6,7 @@
    [ligaspace.panels.profile]
    [ligaspace.panels.teams]
    [ligaspace.panels.new-team]
+   [ligaspace.panels.team]
    [ligaspace.panels.settings]
    [ligaspace.panels.not-found]
    [ligaspace.panels.common :refer [panels]]))
