@@ -16,5 +16,13 @@
                                 [:user-id  uuid?]]})
 
 (def create-team-schema {:body [:map
-                                [:team-name string?]
-                                [:team-handle string?]]})
+                                {:error/message "Pole nie może być puste"}
+                                [:team-name [:string {:min           4
+                                                      :max           40
+                                                      :error/message "Nazwa drużyny powinna mieć od 4 do 40 znaków długości"}]]
+                                [:team-handle  [:and
+
+                                                [:string {:error/message "Uchwyt drużyny powinien mieć od 4 do 20 znaków długości"
+                                                          :min           4
+                                                          :max           20}]
+                                                [:re {:error/message "Uchwyt drużyny może się składać jedynie ze znaków alfanumerycznych i _"} #"^[a-zA-Z0-9-]+$"]]]]})

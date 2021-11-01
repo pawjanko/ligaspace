@@ -17,8 +17,7 @@
    (let [effects {:db (assoc db :active-panel active-panel)}]
      (case active-panel
        :teams-panel (assoc effects
-                           :fx [[:dispatch [::security-events/authenticated-dispatch 
-                                            [[::teams-events/fetch-teams]]]]])
+                           :fx [[:dispatch [::security-events/authenticated-dispatch [[::teams-events/fetch-teams]]]]])
        :new-team-panel (assoc effects 
                               :fx [[:dispatch [::security-events/authenticated-dispatch]]])
        effects))))

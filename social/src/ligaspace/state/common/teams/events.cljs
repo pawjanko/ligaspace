@@ -53,8 +53,7 @@
  ::create-team-success
  (fn [{db :db} [_ path result]]
    {:db (-> db
-            (fork/set-submitting path false)
-            #_(fork/set-server-message path "FOFODJLFDLSKJLKSDJF")) ; TODO
+            (fork/set-submitting path false))
     :fx [[:navigate [:team :team-handle :xyz]]]}))
 
 
@@ -64,10 +63,11 @@
 (re-frame/reg-event-fx
  ::create-team-failure
  (fn [{db :db} [_ path result]]
-   {:db (-> db
-            (fork/set-submitting path false)
-            (fork/set-server-message path (get-in result [:response :humanized])))})) ; TODO not always such response? What if server is down?
-
+   (let [validation-errors-resp (get-in result [:response :humanized])
+         server-message         (if validation-errors-resp validation-errors-resp {:ls-request-error "foo"})]
+     {:db (-> db
+              (fork/set-submitting path false)
+              (fork/set-server-message path server-message))})))
 
 
 (re-frame/reg-event-fx

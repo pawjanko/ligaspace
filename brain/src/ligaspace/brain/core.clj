@@ -35,14 +35,7 @@
     [["/health-check" {:get {:handler    (constantly (fn [_] {:status 200}))}}]
      ["/teams" {:middleware [wrap-jwt]}
       ["" {:post {:handler teams/create-team-handler
-                  :parameters {:body [:map
-                                      [:team-name [:string {:min 4 :max 40 :error/message "Nazwa drużyny powinna mieć od 4 do 40 znaków długości"}]]
-                                      [:team-handle  [:and
-                                                      
-                                                      [:string {:error/message "Uchwyt drużyny powinien mieć od 4 do 20 znaków długości"
-                                                                :min           4
-                                                                :max           20}]
-                                                      [:re {:error/message "Uchwyt drużyny może się składać jedynie ze znaków alfanumerycznych i _"} #"^[a-zA-Z0-9-]+$"]]]]}}}]]
+                  :parameters teams-valid/create-team-schema}}]]
      ["/users" {:middleware [wrap-jwt]}
       ["/:user-id/teams" {:get {:handler    teams/fetch-teams-handler
                                 :parameters teams-valid/fetch-teams-schema}}]]
