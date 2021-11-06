@@ -9,20 +9,20 @@
     (when (not (= user-id user-id-claims))
       (throw (exceptions/forbidden-exception "user-id different from one in claims")))))
 
-(defn create-team [_request]
-  (comment)) ; TODO limit on created teams
 
-(def fetch-teams-schema {:path [:map
-                                [:user-id  uuid?]]})
+(def fetch-teams-schema
+  {:path [:map
+          [:user-id  uuid?]]})
 
-(def create-team-schema {:body [:map
-                                {:error/message "Pole nie może być puste"}
-                                [:team-name [:string {:min           4
-                                                      :max           40
-                                                      :error/message "Nazwa drużyny powinna mieć od 4 do 40 znaków długości"}]]
-                                [:team-handle  [:and
+(def create-team-schema
+  {:body [:map
+          {:error/message "Pole nie może być puste"}
+          [:team-name [:string {:min           4
+                                :max           40
+                                :error/message "Nazwa drużyny powinna mieć od 4 do 40 znaków długości"}]]
+          [:team-handle  [:and
 
-                                                [:string {:error/message "Uchwyt drużyny powinien mieć od 4 do 20 znaków długości"
-                                                          :min           4
-                                                          :max           20}]
-                                                [:re {:error/message "Uchwyt drużyny może się składać jedynie ze znaków alfanumerycznych i _"} #"^[a-zA-Z0-9-]+$"]]]]})
+                          [:string {:error/message "Uchwyt drużyny powinien mieć od 4 do 20 znaków długości"
+                                    :min           4
+                                    :max           20}]
+                          [:re {:error/message "Uchwyt drużyny może się składać jedynie ze znaków alfanumerycznych i _"} #"^[a-zA-Z0-9-]+$"]]]]})

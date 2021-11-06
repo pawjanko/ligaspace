@@ -4,13 +4,13 @@
 
 -- :name sql-get-by-id :query :one
 -- :doc Get user by id
-SELECT * FROM users
+SELECT * FROM user_
 WHERE id = :id
 
 
 -- :name sql-save-user :returning-execute :one
 -- :doc Save user
-INSERT INTO users (
+INSERT INTO user_ (
     id, 
     username, 
     first_name, 
@@ -33,7 +33,7 @@ RETURNING *
 
 -- :name sql-update-email-verified :returning-execute :one
 -- :doc Update email verfied
-UPDATE users
+UPDATE user_
 SET email_verified = :email-verified,
     last_change = :last-change
 WHERE id = :id

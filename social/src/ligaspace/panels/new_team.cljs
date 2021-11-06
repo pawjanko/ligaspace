@@ -54,6 +54,5 @@
                              :title-icon :i.plus.icon
                              :title "Stwórz drużynę"}
     [new-team-form]]])
-
 (defmethod panels :new-team-panel [] [new-team-panel])
 

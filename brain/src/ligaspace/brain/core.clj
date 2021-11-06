@@ -35,7 +35,11 @@
     [["/health-check" {:get {:handler    (constantly (fn [_] {:status 200}))}}]
      ["/teams" {:middleware [wrap-jwt]}
       ["" {:post {:handler teams/create-team-handler
-                  :parameters teams-valid/create-team-schema}}]]
+                  :parameters teams-valid/create-team-schema}}]
+      ["/:team-handle" {:get {:handler (fn [_] {:status 200 ; TODO this endpoint should not be secured
+                                                :body   {:team-id     123
+                                                         :team-handle "handle"
+                                                         :team-name   "Name"}})}}]]
      ["/users" {:middleware [wrap-jwt]}
       ["/:user-id/teams" {:get {:handler    teams/fetch-teams-handler
                                 :parameters teams-valid/fetch-teams-schema}}]]

@@ -14,10 +14,10 @@
 
 
 (defn create-team-handler
-  [_request]
-  (validations/create-team _request)
+  [_request]  
   {:status 200
-   :body "Pomyślnie utworzono drużynę"})
+   :body {}
+   #_:body #_"Pomyślnie utworzono drużynę"})
 
 
 
