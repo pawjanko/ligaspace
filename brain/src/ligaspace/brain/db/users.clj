@@ -5,6 +5,7 @@
    [ligaspace.brain.db.common :as db-common]))
 
 
+; TODO please refactor as it is in teams.clj
 (hugsql/def-db-fns "ligaspace/brain/db/sql/users.sql")
 
 

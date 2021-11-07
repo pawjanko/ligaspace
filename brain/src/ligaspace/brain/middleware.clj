@@ -29,33 +29,18 @@
 (defn handler [default-message ex _]
   (let [exception-data (:ls-exception (ex-data ex))]
     {:status (or (:status exception-data) 500)
-     :body   {:message    (or (:message exception-data) default-message)
-              :validation (or (:validation exception-data) [])}}))
-
+     :body   {:humanized (or (:validations exception-data) default-message)}}))
 
 
 (def exception-middleware
-  (let [default-msg "We have a problem and we are fixing it"
-         ]
+  (let [default-msg "We have a problem and we are fixing it"]
     (exception/create-exception-middleware
-    (merge
-     exception/default-handlers
-     {
-    ;;   :reitit.coercion/request-coercion (partial {} "Bad request!")
-
-    ;;   :reitit.coercion/response-coercion (partial handler "Bad request!")
-
-      :error (partial handler default-msg)
-
-      ::exception (partial handler default-msg)
-
-      java.sql.SQLException (partial handler default-msg)
-
-      ::exception/default (partial handler default-msg)
-
-      ::exception/wrap (fn [handler e request]
-                         (error "ERROR" (pr-str (:uri request)) (ex-message e))
-                         (handler e request))}))))
-
-
-
+     (merge
+      exception/default-handlers
+      {:error (partial handler default-msg)
+       ::exception (partial handler default-msg)
+       java.sql.SQLException (partial handler default-msg)
+       ::exception/default (partial handler default-msg)
+       ::exception/wrap (fn [handler e request]
+                          (error "ERROR" (pr-str (:uri request)) (ex-message e))
+                          (handler e request))}))))

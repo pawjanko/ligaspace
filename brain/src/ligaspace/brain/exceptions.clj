@@ -3,18 +3,14 @@
 
 (defn validation-exception
   ([log-msg]
-   (ex-info log-msg {:ls-exception {:message "Bad request!"
-                                    :status  400}}))
-  ([log-msg validation]
-   (ex-info log-msg {:ls-exception {:message    "Bad request!"
-                                    :status     400
-                                    :validation validation}})))
+   (ex-info log-msg {:ls-exception {:status  400}}))
+  ([log-msg validations]
+   (ex-info log-msg {:ls-exception {:status      400
+                                    :validations validations}})))
 
 (defn forbidden-exception
   ([log-msg]
-   (ex-info log-msg {:ls-exception {:message "Forbidden!"
-                                    :status  403}}))
-  ([log-msg validation]
-   (ex-info log-msg {:ls-exception {:message    "Forbidden!"
-                                    :status     403
-                                    :validation validation}})))
+   (ex-info log-msg {:ls-exception {:status  403}}))
+  ([log-msg validations]
+   (ex-info log-msg {:ls-exception {:status      403
+                                    :validations validations}})))

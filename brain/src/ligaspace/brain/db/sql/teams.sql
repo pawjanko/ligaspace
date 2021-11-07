@@ -16,35 +16,26 @@ VALUES (
     :handle,
     :name, 
     :leader, 
-    :logo_url,
+    :logo-url,
     :last-change)
 RETURNING *
 
 
+-- :name sql-count-by-handle :query :one
+-- :doc Get team by handle
+SELECT COUNT(*) FROM team
+WHERE handle = :handle
 
 
--- INSERT INTO teams (
---     id, 
---     handle, 
---     name, 
---     leader,
---     logo_url, 
---     last_change)
--- VALUES (
---     'f1b23c48-38a5-4bbb-be59-0d6b949da90f'::uuid, 
---     'xyz',
---     'xyzName', 
---     '8a049912-9090-4231-90c8-b68b8d66016e'::uuid, 
---     'foo-photo',
---     now())
--- RETURNING *
+-- :name sql-add-user-to-team :returning-execute :one
+-- :doc Save team
+INSERT INTO team_user_ (
+    user_id, 
+    team_id)
+VALUES (
+    :user-id, 
+    :team-id
+    )
+RETURNING *
 
 
--- INSERT INTO teams_users (
---   team_id,
---   user_id)
--- VALUES (
---     'f1b23c48-38a5-4bbb-be59-0d6b949da90f'::uuid,
---     '8a049912-9090-4231-90c8-b68b8d66016e'::uuid
--- )
--- RETURNING *
