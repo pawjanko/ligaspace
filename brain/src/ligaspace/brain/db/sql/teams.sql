@@ -21,6 +21,20 @@ VALUES (
 RETURNING *
 
 
+-- :name sql-get-teams-of-user :query :many
+-- :doc Get teams of the user 
+SELECT
+t.handle, 
+t.name, 
+t.logo_url,
+u.username AS user_username, 
+u.first_name AS user_first_name, 
+u.last_name AS user_last_name
+FROM team t 
+INNER JOIN team_user_ tu ON tu.team_id = t.id
+INNER JOIN user_ u ON tu.user_id = u.id
+WHERE tu.user_id = :user-id
+
 -- :name sql-count-by-handle :query :one
 -- :doc Get team by handle
 SELECT COUNT(*) FROM team

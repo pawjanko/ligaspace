@@ -26,7 +26,8 @@
                  [hikari-cp "2.13.0"]
                  [ring-cors "0.1.13"]
                  [ovotech/ring-jwt "2.2.1"]
-                 [borkdude/sci "0.2.7"]]
+                 [borkdude/sci "0.2.7"]
+                 [camel-snake-kebab "0.4.2"]]
   :plugins [[migratus-lein "0.7.3"]]
   :profiles {:uberjar {:aot :all}}
   :repl-options {:init-ns ligaspace.brain.core}

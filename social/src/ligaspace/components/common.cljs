@@ -20,7 +20,8 @@
 (defn -sticky-top-bar []
   (reagent/create-class
    {:component-did-mount
-    (fn [this] (.sticky (js/$ (rdom/dom-node this)) (clj->js {:context "#context"})))
+    (fn [this] (.sticky (js/$ (rdom/dom-node this)) (clj->js {:context "#context"
+                                                              :observeChanges true})))
     :reagent-render
     (fn []
       [:div.ui.sticky

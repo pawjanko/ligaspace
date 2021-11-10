@@ -9,7 +9,7 @@
  (fn [{:keys [db]} [_ _]]
    {:http-xhrio (xhr-default db
                              {:method          :get
-                              :suffix-uri      (str "users/" (-> db (:user-info) (:sub)) "/teams")
+                              :suffix-uri "teams"
                               :on-success      [::fetch-teams-success]
                               :on-failure      [::fetch-teams-failure]})
     :db (-> db

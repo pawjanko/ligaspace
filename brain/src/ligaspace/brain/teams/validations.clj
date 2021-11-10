@@ -4,12 +4,6 @@
    [ligaspace.brain.db.teams :as db-teams]))
 
 
-(defn fetch-teams [_request]
-  (let [user-id (get-in _request [:path-params :user-id])
-        user-id-claims (get-in _request [:claims :sub])]
-    (when (not (= user-id user-id-claims))
-      (throw (exceptions/forbidden-exception "user-id different from one in claims")))))
-
 
 (defn validate-handle-uniquness [handle]
   (when (db-teams/handle-exists? handle)
@@ -17,10 +11,6 @@
             (str "Handle is not unique: " handle)
             {:team-handle ["Uchwyt użytkownika już istnieje"]}))))
 
-
-(def fetch-teams-schema
-  {:path [:map
-          [:user-id  uuid?]]})
 
 (def create-team-schema
   {:body [:map

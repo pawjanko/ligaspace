@@ -35,13 +35,14 @@
    [:div.content
     [:a.header {:href "#"} "Ładowanie..."]]])
 
-(defn -team [picture-url name]
-  [:div.ui.card -team-card-styles
-   [:a.image
-    {:href "#"}
-    [:img {:src picture-url}]]
-   [:div.content
-    [:a.header {:href (str "/teams/" name)} name]]]) ;; TODO
+(defn -team [logo-url handle name]
+  (let [url  (str "/teams/" handle)]
+    [:div.ui.card -team-card-styles
+    [:a.image
+     {:href url}
+     [:img {:src (or logo-url "http://127.0.0.1:5000/static/users-solid.svg")}]] ; TODO
+    [:div.content
+     [:a.header {:href url} name]]]))
 
 (defn -teams []
   (let [loading (re-frame/subscribe [::teams-subs/is-loading])
@@ -51,7 +52,7 @@
        [-new-team]
        (when @loading [-loading-team])
        (for [item @items] ^{:key item}
-            [-team (:picture-url item) (:name item)])])))
+            [-team (:logo-url item) (:handle item) (:name item)])])))
 
 
 (defn teams-panel []

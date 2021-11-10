@@ -6,12 +6,9 @@
 
 (defn fetch-teams-handler
   [_request]
-  (validations/fetch-teams _request)
+  #_(validations/fetch-teams _request)
   {:status 200
-   :body   [{:name        "Pogromcy Lewego"
-             :picture-url "http://localhost:5000/static/profile.webp"}
-            {:name        "Pogromcy Prawego"
-             :picture-url "http://localhost:5000/static/profile.webp"}]})
+   :body   (db-teams/get-teams-of-the-user (get-in _request [:claims :sub]))})
 
 
 (defn create-team-handler
@@ -20,10 +17,11 @@
         team-name (get-in _request [:body-params :team-name])
         user-id-claims (get-in _request [:claims :sub])]
       (validations/validate-handle-uniquness team-handle)
+      ; TODO validate how many teams single user may create
     (db-teams/create-team {:handle team-handle
                            :name team-name
                            :leader (java.util.UUID/fromString user-id-claims)
-                           :logo-url team-handle}))
+                           :logo-url nil})) ; TODO
   {:status 201
    :body {}
    #_:body #_"Pomyślnie utworzono drużynę"})

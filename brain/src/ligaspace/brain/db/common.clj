@@ -1,7 +1,8 @@
 (ns ligaspace.brain.db.common
   (:require
    [hikari-cp.core :as cp]
-   [mount.core :as mount]))
+   [mount.core :as mount]
+   [camel-snake-kebab.core :as csk]))
 
 
 (def -db-params {:username      "postgres"
@@ -24,5 +25,6 @@
                                              :pool-name          "db-pool"
                                              :register-mbeans    false})
                datasource (cp/make-datasource params)]
-           {:datasource datasource})
+           {:datasource  datasource
+            :identifiers csk/->kebab-case})
   :stop (cp/close-datasource (:datasource datasource)))

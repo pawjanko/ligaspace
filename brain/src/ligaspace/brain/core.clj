@@ -11,6 +11,7 @@
    [reitit.ring.middleware.multipart :as multipart]
    [ligaspace.brain.media.images :as media-images]
    [ligaspace.brain.middleware :refer [wrap-dev-cors wrap-jwt exception-middleware]]
+   [ring.middleware.reload :refer [wrap-reload]]
    [ligaspace.brain.teams.teams :as teams]
    [reitit.coercion.malli :as malli]
    [reitit.ring.coercion :as rrc]
@@ -35,14 +36,16 @@
     [["/health-check" {:get {:handler    (constantly (fn [_] {:status 200}))}}]
      ["/teams" {:middleware [wrap-jwt]}
       ["" {:post {:handler teams/create-team-handler
-                  :parameters teams-valid/create-team-schema}}]
+                  :parameters teams-valid/create-team-schema}
+           :get {:handler    teams/fetch-teams-handler
+                 #_:parameters #_teams-valid/fetch-teams-schema}}]
       ["/:team-handle" {:get {:handler (fn [_] {:status 200 ; TODO this endpoint should not be secured
                                                 :body   {:team-id     123
                                                          :team-handle "handle"
                                                          :team-name   "Name"}})}}]]
      ["/users" {:middleware [wrap-jwt]}
-      ["/:user-id/teams" {:get {:handler    teams/fetch-teams-handler
-                                :parameters teams-valid/fetch-teams-schema}}]]
+      #_["/:user-id/teams" {:get {:handler    teams/fetch-teams-handler
+                                  :parameters teams-valid/fetch-teams-schema}}]]
      #_["/profile-picture" {:post       {:handler    media-images/upload-profile-picture
                                          :parameters {:multipart {}}}
                             :middleware [multipart/multipart-middleware]}]]
@@ -54,7 +57,7 @@
                        (assoc malli/default-options  :error-keys #{:humanized}))}}) ; TODO no all of endpoints should say about validation + humanized should be renamed/removed
    (reitit-ring/routes
     (reitit-ring/create-default-handler))
-   {:middleware [wrap-dev-cors]}))
+   {:middleware [#_wrap-reload wrap-dev-cors]}))
 
 (mount/defstate jetty-server
   :start (run-jetty #'app {:port         3000

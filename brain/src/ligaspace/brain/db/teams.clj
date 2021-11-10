@@ -24,3 +24,16 @@
 (defn handle-exists? [handle]
   (let [count (:count (sql-count-by-handle db-common/datasource {:handle handle}))]
     (if (= count 1) true false)))
+
+(defn get-teams-of-the-user [user-id]
+  (map (fn [result-entry]
+         {:name (:name result-entry)
+          :handle (:handle result-entry)
+          :logo-url (:logo-url result-entry)
+          :leader {:first-name (:user-first-name result-entry)
+                   :last-name (:user-last-name result-entry)
+                   :username (:user-username result-entry)}}) 
+       (sql-get-teams-of-user db-common/datasource {:user-id (java.util.UUID/fromString user-id)})))
+
+
+#_(get-teams-of-the-user (java.util.UUID/fromString "ba0f88dd-0634-44b2-912e-fad561d0a623"))
