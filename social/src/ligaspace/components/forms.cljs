@@ -1,16 +1,16 @@
 (ns ligaspace.components.forms
   (:require [fork.re-frame :as fork]
             [ligaspace.state.common.teams.events :as teams-events]
-            [re-frame.core :as re-frame]))
+            [re-frame.core :as re-frame]
+            [ligaspace.common.styles :as styles]))
 
 
-(def input-styling {:style {:margin-top 20 :margin-bottom 20}})
+(def input-styling {:style (merge styles/margin-top-30 styles/margin-bottom-30)})
 
 
 (defn input-error-label
   [error-msg]
-  [:div.ui.red.basic.label {:style {:margin-top    5
-                                    :margin-bottom 5}} error-msg])
+  [:div.ui.red.basic.label {:style (merge styles/margin-top-10 styles/margin-bottom-10)} error-msg])
 
 
 (defn text-input [{:keys [name label type placeholder]}
@@ -26,7 +26,7 @@
     [:div input-styling
      [:h5 label]
      [:div.field
-      [:div.ui.input (merge {:style {:width 330}} (when errors? {:class "error"}))
+      [:div.ui.input (merge {:style styles/width-300} (when errors? {:class "error"}))
        [:input {:name        (normalize-name name)
                 :placeholder placeholder
                 :disabled    submitting?

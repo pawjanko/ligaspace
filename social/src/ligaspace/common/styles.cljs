@@ -1,0 +1,48 @@
+(ns ligaspace.common.styles)
+
+
+(def padding-bottom-10
+  {:padding-bottom 10})
+
+(def padding-bottom-30
+  {:padding-bottom 30})
+
+(def padding-30
+  {:padding 30})
+
+
+
+
+
+(def margin-top-10
+  {:margin-top 10})
+
+(def margin-bottom-10
+  {:margin-bottom 10})
+
+(def margin-top-30
+  {:margin-top 30})
+
+(def margin-bottom-30
+  {:margin-bottom 30})
+
+(def margin-bottom-60
+  {:margin-bottom 60})
+
+(def margin-top-150
+  {:margin-top 150})
+
+
+
+
+
+(def width-300
+  {:width 300})
+
+
+(def max-width-170
+  {:max-width 170})
+
+(def min-width-150
+  {:min-width 150})
+

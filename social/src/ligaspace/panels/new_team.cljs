@@ -8,7 +8,8 @@
    [ligaspace.state.common.teams.events :as teams-events]
    [ligaspace.components.forms :as forms]
    [ligaspace.components.messages :refer [error-message]]
-   [ligaspace.state.common.navigation.events :as nav-events]))
+   [ligaspace.state.common.navigation.events :as nav-events]
+   [ligaspace.common.styles :as styles]))
 
 
 
@@ -36,13 +37,13 @@
                                   :placeholder  "nazwa-drużyny"
                                   :type         "text"} fork-data]
       [:button.ui.button.secondary {:type "button"
-                                    :style    {:margin-top 30}
+                                    :style    styles/margin-top-30
                                     :disabled (:submitting? fork-data)
                                     :on-click #(re-frame/dispatch [::nav-events/navigate [:teams]])}
        "Anuluj"]
 
       [:button.ui.button.primary {:type     "submit"
-                                  :style    {:margin-top 30}
+                                  :style    styles/margin-top-30
                                   :class    (when (:submitting? fork-data) "loading")
                                   :disabled (:submitting? fork-data)} [:i.plus.icon]
        "Stwórz drużynę"]])])

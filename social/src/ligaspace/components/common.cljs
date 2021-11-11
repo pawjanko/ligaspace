@@ -2,7 +2,8 @@
   (:require [ligaspace.routes :refer [url-for]]
             [reagent.dom :as rdom]
             [reagent.core :as reagent]
-            [ligaspace.components.top-bar :refer [top-bar]]))
+            [ligaspace.components.top-bar :refer [top-bar]]
+            [ligaspace.common.styles :as styles]))
 
 
 (defn bread-crumbs
@@ -12,7 +13,7 @@
                                                         [icon]
                                                         [:a.section {:href (url-for url)} name]
                                                         [:i.right.chevron.icon.divider]))
-                                                [:div.ui.large.breadcrumb {:style {:padding-bottom 10}}]
+                                                [:div.ui.large.breadcrumb {:style styles/padding-bottom-10}]
                                                 (drop-last breadcrumb-maps))
                                         (conj [:div.active.section (:name (last breadcrumb-maps))]))
       nil))
@@ -31,7 +32,7 @@
   [inner]
   [:div
    [-sticky-top-bar]
-   [:div#context {:style {:margin-top 150}}
+   [:div#context {:style styles/margin-top-150}
     [(fn [] inner)]]])
 
 
@@ -41,6 +42,6 @@
    [:div.ui.stackable.one.column.grid.container
     [:div.column
      [bread-crumbs bread-crumbs-config]
-     [:h1.ui.header {:style {:padding-bottom 30}}
+     [:h1.ui.header {:style styles/padding-bottom-30}
       [title-icon] [:div.content title]]
      [(fn [] inner)]]]])
