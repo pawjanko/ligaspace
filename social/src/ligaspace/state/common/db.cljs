@@ -2,7 +2,8 @@
 
 (def default-db
   {:user-info nil
-   :loading {:teams-panel true}
-   :failure {:teams-panel false}
+   #_:loading #_{:teams-panel true}
+   #_:failure #_{:teams-panel false}
+   :active {:add-player-widget false}
    :entities {:teams []}})
 

@@ -5,3 +5,8 @@
  ::user-info
  (fn [db _]
    (:user-info db)))
+
+(re-frame/reg-sub
+ ::username
+ (fn [db _]
+   (get-in db [:user-info :username])))

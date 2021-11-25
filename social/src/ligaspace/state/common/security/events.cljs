@@ -19,7 +19,7 @@
 (re-frame/reg-event-db
  ::set-user-info
  (fn [db [_ user-info]]
-   (assoc db :user-info (select-keys user-info [:token :sub]))))
+   (assoc db :user-info (select-keys user-info [:token :sub :username]))))
 
 (re-frame/reg-event-fx
  ::authenticated-dispatch

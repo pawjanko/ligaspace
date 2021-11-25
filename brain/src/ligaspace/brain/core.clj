@@ -10,6 +10,7 @@
    [mount.core :as mount]
    [reitit.ring.middleware.multipart :as multipart]
    [ligaspace.brain.media.images :as media-images]
+   [reitit.middleware :as middleware]
    [ligaspace.brain.middleware :refer [wrap-dev-cors wrap-jwt exception-middleware]]
    [ring.middleware.reload :refer [wrap-reload]]
    [ligaspace.brain.teams.teams :as teams]
@@ -22,6 +23,7 @@
 
 
 (defn jetty-conf
+
   [server]
   (let [stats-handler (StatisticsHandler.)
         default-handler (.getHandler server)]
@@ -30,19 +32,24 @@
     (.setStopTimeout  server 60000)
     (.setStopAtShutdown server true)))
 
+
 (def app
   (reitit-ring/ring-handler
    (reitit-ring/router
-    [["/health-check" {:get {:handler    (constantly (fn [_] {:status 200}))}}]
-     ["/teams" {:middleware [wrap-jwt]}
-      ["" {:post {:handler teams/create-team-handler
-                  :parameters teams-valid/create-team-schema}
-           :get {:handler    teams/fetch-teams-handler
-                 #_:parameters #_teams-valid/fetch-teams-schema}}]
-      ["/:team-handle" {:get {:handler (fn [_] {:status 200 ; TODO this endpoint should not be secured
-                                                :body   {:team-id     123
-                                                         :team-handle "handle"
-                                                         :team-name   "Name"}})}}]]
+
+    [["/health-check"
+      {:get {:handler (constantly (fn [_] {:status 200}))}}]
+
+     ["/teams"
+      ["" {:middleware [wrap-jwt]
+           :post       {:handler    teams/create-team-handler
+                        :parameters teams-valid/create-team-schema}
+           :get        {:handler teams/fetch-teams-handler}}]
+      ["/:team-handle"
+       {:get {:handler    teams/fetch-single-team-handler
+              :parameters teams-valid/fetch-single-team-schema}}]]
+
+     ["links" {:middleware [wrap-jwt]}]
      ["/users" {:middleware [wrap-jwt]}
       #_["/:user-id/teams" {:get {:handler    teams/fetch-teams-handler
                                   :parameters teams-valid/fetch-teams-schema}}]]
@@ -74,4 +81,3 @@
 #_(mount/stop #'ligaspace.brain.db.common/datasource
               #'ligaspace.brain.keycloak_sync/keycloak-sync
               #'ligaspace.brain.core/jetty-server)
-

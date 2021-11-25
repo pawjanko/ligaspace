@@ -45,3 +45,12 @@
      [:h1.ui.header {:style styles/padding-bottom-30}
       [title-icon] [:div.content title]]
      [(fn [] inner)]]]])
+
+
+(defn loader-centered
+  []
+  [:div.ui.active.centered.inline.text.loader "Ładowanie..."])
+
+(defn loader-left
+  []
+  [:div.ui.active.inline.text.loader "Ładowanie..."])

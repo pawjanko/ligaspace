@@ -1,41 +1,103 @@
 (ns ligaspace.panels.team
   (:require
    [ligaspace.panels.common :refer [panels]]
-   [ligaspace.components.common :refer [top-bar-wrapper title-container-wrapper]]
-   [ligaspace.panels.teams :refer [teams-bread-crumbs]]
+   [ligaspace.components.common :refer [top-bar-wrapper  loader-centered loader-left]]
    [fork.re-frame :as fork]
    [re-frame.core :as re-frame]
-   [ligaspace.state.common.teams.events :as teams-events]
-   [ligaspace.components.forms :as forms]
+   [ligaspace.state.common.teams.events :as teams-events]   
    [ligaspace.state.common.navigation.events :as nav-events]
-   [ligaspace.common.styles :as styles]))
+   [ligaspace.common.styles :as styles]
+   [ligaspace.state.common.teams.subs :as teams-subs]
+   [ligaspace.components.messages :refer [error-message]]
+   [reagent.core :as reagent]
+   [reagent.dom :as rdom]))
 
+
+(defn add-player-widget []
+  (reagent/create-class
+   {:component-did-mount
+    (fn [this] (.accordion (js/$ (rdom/dom-node this))))
+    :reagent-render
+    (fn []
+      (let [active? (re-frame/subscribe [::teams-subs/add-player-widget-active?])]
+        [:div.ui.styled.fluid.accordion
+         {:style styles/margin-bottom-60}
+         [:div.title
+          {:on-click #(re-frame/dispatch [::teams-events/add-player-widget-active-toggle])}
+          [:i.dropdown.icon] "Dodaj zawodnika"]
+         [:div.content {:class (when @active? [:active])}
+          [:p {:style styles/margin-bottom-30} "Został dla Ciebie wygenerowany link wielokrotnego użytku, który będzie ważny 3h. Możesz przesłać go bezpiecznym kanałem osobom, które mają dołączyć do Twojego zespołu."]
+          [:div.ui.fluid.input
+           [:input {:value "https://ligaspace.com/link/298usdg897dfgf897sdf987dsf89789438ysfdigysiugy5", :type "text"}]
+           [:button.ui.teal.right.labeled.icon.button
+            [:i.copy.icon]
+            "Do schowka"]]]]))}))
+
+
+(defn team-info [team fetching-team?] ; TODO maybe team should be splited to values only used
+  [:div
+   [:img.ui.small.rounded.image {:src (:logo-url team)}]
+   [:div {:style styles/margin-top-30}
+    (when (and (nil? team)
+               fetching-team?)
+      [loader-left])]
+   [:h1 (:name team)]
+   [:h3 (:handle team)]])
+
+
+(defn image
+  [img-placeholder img-url] ; TODO it should show placeholder while image is being downloaded from cdn
+  [:img.ui.avatar.image {:src     img-url
+                         :on-load (fn [_] (comment))}])
+
+(defn team-member
+  [team-member leader?]
+  [:div.item {:style styles/margin-bottom-10}
+   (when leader? [:div.right.floated.content [:div.ui.primary.label {:title "Kapitan"}
+                                              [:i.ring.icon] "K"]])
+   [image nil (:profile-picture-url team-member)]
+   [:div.content [:a.header (str (:first-name team-member) " " (:last-name team-member))]]])
+
+
+(defn team-members
+  [team-members leader-username loading?]
+  [:div #_{:style styles/margin-top-60}
+   [:h1 {:style styles/margin-bottom-30} "Zawodnicy"]
+   (when (and (nil? team-members)
+              loading?) [loader-centered])
+   [:div.ui.middle.aligned.big.list
+    (for [member team-members] ^{:key member}
+         (if (= (:username member) leader-username)
+           [team-member member true]
+           [team-member member false]))]])
+
+
+(defn panel-content
+  []
+  (let [team (re-frame/subscribe [::teams-subs/team])
+        fetching-team? (re-frame/subscribe [::teams-subs/fetching-single-team?])
+        add-player-widget-visible? (re-frame/subscribe [::teams-subs/add-player-widget-visible?])]
+    (fn []
+      [:div.ui.stackable.two.column.grid.container
+       [:div.column [team-info @team @fetching-team?]]
+       [:div.column [:div
+                     (when @add-player-widget-visible? [add-player-widget])
+                     [team-members (:members @team) (:leader-username @team) @fetching-team?]]]])))
+
+
+(defn panel-error-message
+  []
+  (let [fetch-single-team-failure? (re-frame/subscribe [::teams-subs/fetch-single-team-failure?])]
+    (fn []
+      (when @fetch-single-team-failure?
+        [error-message
+         "Nie udało się pobrać informacji o drużynie"
+         "Prosimy odświerzyć stornę, by spróbować ponownie"]))))
 
 (defn team-panel []
-  [top-bar-wrapper 
-   [:div
-    [:div.ui.stackable.one.column.grid.container>div.column
-     [:div.ui.stackable.two.column.grid.container
-      [:div.column [:div
-                    [:img.ui.medium.rounded.image {:src "http://localhost:5000/static/profile.webp"}]
-                    [:h1 "Najlepsza drużyna abbc sdfsdf sdslfjsdklfjsdkljf sdlkfjsklfjlskd dfsdf"]
-                    [:h3 "~ najleszpa"]]]
-      [:div.column [:div
-                    [:div.ui.styled.fluid.accordion
-                     [:div.title {:style styles/margin-bottom-60} [:i.dropdown.icon] "Dodaj gracza"]
-                     [:div.content
-                      [:p
-                       "A dog is a type of domesticated animal. Known for its loyalty and faithfulness, it can be found as a welcome guest in many households across the world."]]]
-                    [:h1 {:style styles/margin-bottom-30} "Zawodnicy"]
-                    [:div.ui.middle.aligned.huge.list
-                     [:div.item {:style styles/margin-bottom-10}
-                      [:img.ui.avatar.image {:src "http://localhost:5000/static/profile.webp"}]
-                      [:div.content [:a.header "Paweł Nowak"]]]
-                     [:div.item {:style styles/margin-bottom-10}
-                      [:img.ui.avatar.image {:src "http://localhost:5000/static/profile.webp"}]
-                      [:div.content [:a.header "Stevie Feliciano"]]]
-                     [:div.item {:style styles/margin-bottom-10}
-                      [:img.ui.avatar.image {:src "http://localhost:5000/static/profile.webp"}]
-                      [:div.content [:a.header "Elliot Fu"]]]]]]]]]])
+  [top-bar-wrapper
+   [:div.ui.stackable.one.column.grid.container>div.column
+    [panel-error-message]
+    [panel-content]]])
 
 (defmethod panels :team-panel [] [team-panel])

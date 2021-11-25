@@ -26,7 +26,7 @@
 (defn dispatch
   [route]
   (let [panel (keyword (str (name (:handler route)) "-panel"))]
-    (re-frame/dispatch [::nav-events/set-active-panel panel])))
+    (re-frame/dispatch [::nav-events/set-active-panel panel (:route-params route)])))
 
 (defonce history
   (pushy/pushy dispatch parse))

@@ -2,6 +2,7 @@
   (:require
    [hikari-cp.core :as cp]
    [mount.core :as mount]
+    [pg-types.all]
    [camel-snake-kebab.core :as csk]))
 
 

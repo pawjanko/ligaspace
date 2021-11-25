@@ -23,6 +23,9 @@
 (def margin-top-30
   {:margin-top 30})
 
+(def margin-top-60
+  {:margin-top 60})
+
 (def margin-bottom-30
   {:margin-bottom 30})
 

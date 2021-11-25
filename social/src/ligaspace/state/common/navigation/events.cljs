@@ -13,11 +13,14 @@
 
 (re-frame/reg-event-fx
  ::set-active-panel
- (fn [{:keys [db]} [_ active-panel]]
+ (fn [{:keys [db]} [_ active-panel route-params]]
    (let [effects {:db (assoc db :active-panel active-panel)}]
      (case active-panel
        :teams-panel (assoc effects
                            :fx [[:dispatch [::security-events/authenticated-dispatch [[::teams-events/fetch-teams]]]]])
-       :new-team-panel (assoc effects 
+       :new-team-panel (assoc effects
                               :fx [[:dispatch [::security-events/authenticated-dispatch]]])
+       :team-panel (assoc effects
+                          :fx [[:dispatch [::teams-events/set-team-panel-team (:team-handle route-params)]]
+                               [:dispatch [::teams-events/fetch-single-team (:team-handle route-params)]]])
        effects))))

@@ -9,32 +9,13 @@
  (fn [{:keys [db]} [_ _]]
    {:http-xhrio (xhr-default db
                              {:method          :get
-                              :suffix-uri "teams"
+                              :suffix-uri  "teams"
                               :on-success      [::fetch-teams-success]
                               :on-failure      [::fetch-teams-failure]})
     :db (-> db
             (assoc-in [:entities :teams] [])
-            (assoc-in [:failure :teams-panel] false)
-            (assoc-in [:loading :teams-panel] true))}))
-
-
-(re-frame/reg-event-db
- ::fetch-teams-success
- (fn [db [_ result]]
-   (-> db
-       (assoc-in [:entities :teams] result)
-       (assoc-in [:failure :teams-panel] false)
-       (assoc-in [:loading :teams-panel] false))))
-
-
-(re-frame/reg-event-db
- ::fetch-teams-failure
- (fn [db [_ _]]
-   (-> db
-       (assoc-in [:failure :teams-panel] true)
-       (assoc-in [:loading :teams-panel] false))))
-
-
+            (assoc-in [:failure :fetch-teams] false)
+            (assoc-in [:loading :fetch-teams] true))}))
 
 
 (re-frame/reg-event-fx
@@ -45,19 +26,56 @@
                              {:method          :post
                               :suffix-uri      "teams"
                               :params values
-                              :on-success      [::create-team-success path]
+                              :on-success      [::create-team-success path (:team-handle values)]
                               :on-failure      [::create-team-failure path]})}))
 
 
 (re-frame/reg-event-fx
+ ::fetch-single-team
+ (fn [{:keys [db]} [_ team-handle]]
+   {:http-xhrio (xhr-default db
+                             {:method          :get
+                              :suffix-uri (str "teams/" team-handle)
+                              :on-success      [::fetch-single-team-success]
+                              :on-failure      [::fetch-single-team-failure]})
+    :db (-> db
+            (assoc-in [:failure :fetch-single-team] false)
+            (assoc-in [:loading :fetch-single-team] true))}))
+
+
+(re-frame/reg-event-db
+ ::fetch-teams-success
+ (fn [db [_ result]]
+   (-> db
+       (update-in [:entities :teams] (fn [teams]
+                                       (reduce
+                                        (fn [m team]
+                                          (assoc m (:handle team) team)) {} result)))
+       (assoc-in [:failure :fetch-teams] false)
+       (assoc-in [:loading :fetch-teams] false))))
+
+
+(re-frame/reg-event-db
+ ::fetch-teams-failure
+ (fn [db [_ _]]
+   (-> db
+       (assoc-in [:failure :fetch-teams] true)
+       (assoc-in [:loading :fetch-teams] false))))
+
+
+(re-frame/reg-event-db
+ ::set-team-panel-team
+ (fn [db [_ team-handle]]
+   (-> db
+       (assoc-in [:references :team-panel-team-handle] team-handle))))
+
+
+(re-frame/reg-event-fx
  ::create-team-success
- (fn [{db :db} [_ path result]]
+ (fn [{db :db} [_ path new-team-handle]]
    {:db (-> db
             (fork/set-submitting path false))
-    :fx [[:navigate [:team :team-handle :xyz]]]}))
-
-
-
+    :fx [[:navigate [:team :team-handle new-team-handle]]]}))
 
 
 (re-frame/reg-event-fx
@@ -77,5 +95,40 @@
             (update-in (conj path :server-message) dissoc input-name))}))
 
 
+(re-frame/reg-event-fx
+ ::add-player-widget-active-toggle
+ (fn [{db :db} [_ _]]
+   {:db (-> db
+            (update-in [:active :add-player-widget] (fn [x] (not x))))}))
 
+
+(re-frame/reg-event-db
+ ::fetch-single-team-success
+ (fn [db [_ result]]
+   (-> db
+       (assoc-in [:entities :teams (:handle result)] result)
+       (assoc-in [:failure :fetch-single-team] false)
+       (assoc-in [:loading :fetch-single-team] false))))
+
+
+(re-frame/reg-event-db
+ ::fetch-single-team-failure
+ (fn [db [_ _]]
+   (-> db
+       (assoc-in [:failure :fetch-single-team] true)
+       (assoc-in [:loading :fetch-single-team] false))))
+
+
+(re-frame/reg-event-fx
+ ::fetch-team-invite-link
+ (fn [{:keys [db]} [_ team-handle]]
+   {:http-xhrio (xhr-default db
+                             {:method          :get
+                              :suffix-uri      (str "links/team-invite/" team-handle)
+                              :on-success      [::fetch-team-invite-link-success]
+                              :on-failure      [::fetch-team-invite-link-failure]})
+    :db (-> db
+            (assoc-in [:entities :links :team-invite :link] nil)
+            (assoc-in [:failure :add-player-widget] false)
+            (assoc-in [:loading :add-player-widget] true))}))
 
