@@ -3,3 +3,5 @@ DROP TABLE IF EXISTS team_user_;
 DROP TABLE IF EXISTS team;
 --;;
 DROP TABLE IF EXISTS user_;
+--;;
+DROP TABLE IF EXISTS link;

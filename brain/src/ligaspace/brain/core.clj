@@ -49,7 +49,9 @@
        {:get {:handler    teams/fetch-single-team-handler
               :parameters teams-valid/fetch-single-team-schema}}]]
 
-     ["links" {:middleware [wrap-jwt]}]
+     ["links" {:middleware [wrap-jwt]}
+      ["/team-invites/:team-handle"
+       {:post {:handler (fn [x] {:status 201 :body {:link "https://google.com"}})}}]]
      ["/users" {:middleware [wrap-jwt]}
       #_["/:user-id/teams" {:get {:handler    teams/fetch-teams-handler
                                   :parameters teams-valid/fetch-teams-schema}}]]

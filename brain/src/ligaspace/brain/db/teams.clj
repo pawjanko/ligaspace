@@ -34,32 +34,15 @@
        (sql/sql-get-teams-of-user db-common/datasource {:user-id (java.util.UUID/fromString user-id)})))
 
 
-
 (defn get-single-team [handle]  
-  (let [result (sql/sql-get-single-team-by-handle db-common/datasource {:handle handle})
+  (let [db-result (sql/sql-get-single-team-by-handle db-common/datasource {:handle handle})
         leader-entry (first
-                      (filter #(= (:leader result) (java.util.UUID/fromString (:user-id %)))
-                              (:members result)))
-        leader-username (:username leader-entry)]
+                      (filter #(= (:leader db-result) (java.util.UUID/fromString (:user-id %)))
+                              (:members db-result)))
+        leader-username (:username leader-entry)
+        members-without-user-id (map #(dissoc % :user-id) (:members db-result))]
 
-    (-> result
+    (-> db-result
+        (assoc :members members-without-user-id)
         (assoc :leader-username leader-username)
         (dissoc :leader))))
-
-#_(get-single-team "legia")
-
-
-#_{:handle          "legia"
-   :name            "Legia Warszawa"
-   :logo-url        "http://localhost:5000/static/legia2.png"
-   :leader-username "0773805b60-262f65@inbox.mailtrap.io"
-   :members         [{:username            "0773805b60-262f65@inbox.mailtrap.io"
-                      :first-name          "Paweł"
-                      :last-name           "Nowak"
-                      :profile-picture-url "http://localhost:5000/static/profile.webp"}]}
-
-
-#_(json/parse-string (get-single-team "foo"))
-
-
-#_(get-teams-of-the-user (java.util.UUID/fromString "ba0f88dd-0634-44b2-912e-fad561d0a623"))

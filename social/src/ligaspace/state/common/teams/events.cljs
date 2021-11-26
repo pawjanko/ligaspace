@@ -1,5 +1,6 @@
 (ns ligaspace.state.common.teams.events
   (:require [re-frame.core :as re-frame]
+            [re-frame.clipboard-fx :as clipboard-fx]
             [ligaspace.state.common.utils :refer [xhr-default]]
             [fork.re-frame :as fork]))
 
@@ -41,6 +42,37 @@
     :db (-> db
             (assoc-in [:failure :fetch-single-team] false)
             (assoc-in [:loading :fetch-single-team] true))}))
+
+
+(re-frame/reg-event-fx
+ ::generate-team-invite-link
+ (fn [{:keys [db]} [_ _]]
+   {:http-xhrio (xhr-default db
+                             {:method          :post
+                              :suffix-uri (str "links/team-invites/" "legia")
+                              :on-success      [::generate-team-invite-link-success]
+                              :on-failure      [::generate-team-invite-link-failure]})
+    :db (-> db
+            (assoc-in [:failure :generate-team-invite-link] false)
+            (assoc-in [:loading :generate-team-invite-link] true))}))
+
+
+(re-frame/reg-event-db
+ ::generate-team-invite-link-success
+ (fn [db [_ result]]
+   (println (:link result))
+   (-> db
+       (assoc-in [:entities :team-invite-link] (:link result))
+       (assoc-in [:failure :generate-team-invite-link] false)
+       (assoc-in [:loading :generate-team-invite-link] false))))
+
+
+(re-frame/reg-event-db
+ ::generate-team-invite-link-failure
+ (fn [db [_ _]]
+   (-> db
+       (assoc-in [:failure :generate-team-invite-link] true)
+       (assoc-in [:loading :generate-team-invite-link] false))))
 
 
 (re-frame/reg-event-db
@@ -99,13 +131,36 @@
  ::add-player-widget-active-toggle
  (fn [{db :db} [_ _]]
    {:db (-> db
-            (update-in [:active :add-player-widget] (fn [x] (not x))))}))
+            (update-in [:active :add-player-widget] (fn [x] (not x)))
+            (assoc-in [:active :add-player-widget-button] true))
+    :fx [[:dispatch [::generate-team-invite-link]]]}))
 
+
+(re-frame/reg-event-fx
+ ::copy-team-invite-link-to-clipboard
+ (fn [_ [_ link]]
+   {::clipboard-fx/copy {:text       link
+                         :on-success [::copy-team-invite-link-to-clipboard-success]
+                         :on-failure [::copy-team-invite-link-to-clipboard-failure]}}))
+
+
+(re-frame/reg-event-db
+ ::copy-team-invite-link-to-clipboard-success
+ (fn [db [_ _]]
+   (-> db
+       (assoc-in [:active :add-player-widget-button] false))))
+
+
+(re-frame/reg-event-db
+ ::copy-team-invite-link-to-clipboard-failure
+ (fn [db [_ _]]
+   db))
 
 (re-frame/reg-event-db
  ::fetch-single-team-success
  (fn [db [_ result]]
    (-> db
+       (assoc-in [:entities :teams] {(:handle result) nil})
        (assoc-in [:entities :teams (:handle result)] result)
        (assoc-in [:failure :fetch-single-team] false)
        (assoc-in [:loading :fetch-single-team] false))))

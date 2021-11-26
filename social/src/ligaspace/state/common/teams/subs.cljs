@@ -41,10 +41,34 @@
    (get-in db [:loading :fetch-single-team])))
 
 
+(re-frame/reg-sub ; just test
+ ::loading?
+ (fn [db query-vec]
+   (get-in db (concat [:loading] (rest query-vec)))))
+
+
+(re-frame/reg-sub ; just test
+ ::failure?
+ (fn [db query-vec]
+   (get-in db (concat [:failure] (rest query-vec)))))
+
+
+(re-frame/reg-sub ; just test
+ ::active?
+ (fn [db query-vec]
+   (get-in db (concat [:active] (rest query-vec)))))
+
+
 (re-frame/reg-sub 
  ::add-player-widget-active?
  (fn [db]
    (get-in [:active :add-player-widget] db)))
+
+
+(re-frame/reg-sub
+ ::team-invite-link
+ (fn [db]
+   (get-in db [:entities :team-invite-link])))
 
 
 (re-frame/reg-sub

@@ -8,6 +8,7 @@
   [bidi "2.1.6"]
   [kibu/pushy "0.3.8"]
   [binaryage/devtools "1.0.3"]
+  [superstructor/re-frame-clipboard-fx "0.0.2"]
   [re-frisk "1.5.1"]
   [mount "0.1.16"]
   [com.taoensso/timbre "5.1.2"]

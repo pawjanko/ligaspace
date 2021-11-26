@@ -4,7 +4,7 @@
    [ligaspace.components.common :refer [top-bar-wrapper  loader-centered loader-left]]
    [fork.re-frame :as fork]
    [re-frame.core :as re-frame]
-   [ligaspace.state.common.teams.events :as teams-events]   
+   [ligaspace.state.common.teams.events :as teams-events]
    [ligaspace.state.common.navigation.events :as nav-events]
    [ligaspace.common.styles :as styles]
    [ligaspace.state.common.teams.subs :as teams-subs]
@@ -19,19 +19,32 @@
     (fn [this] (.accordion (js/$ (rdom/dom-node this))))
     :reagent-render
     (fn []
-      (let [active? (re-frame/subscribe [::teams-subs/add-player-widget-active?])]
+      (let [active? (re-frame/subscribe [::teams-subs/add-player-widget-active?])
+            loading? (re-frame/subscribe [::teams-subs/loading? :generate-team-invite-link])
+            failure? (re-frame/subscribe [::teams-subs/failure? :generate-team-invite-link])
+            team-invite-link (re-frame/subscribe [::teams-subs/team-invite-link])
+            button-enabled? (re-frame/subscribe [::teams-subs/active? :add-player-widget-button])]
         [:div.ui.styled.fluid.accordion
          {:style styles/margin-bottom-60}
          [:div.title
           {:on-click #(re-frame/dispatch [::teams-events/add-player-widget-active-toggle])}
           [:i.dropdown.icon] "Dodaj zawodnika"]
          [:div.content {:class (when @active? [:active])}
-          [:p {:style styles/margin-bottom-30} "Został dla Ciebie wygenerowany link wielokrotnego użytku, który będzie ważny 3h. Możesz przesłać go bezpiecznym kanałem osobom, które mają dołączyć do Twojego zespołu."]
-          [:div.ui.fluid.input
-           [:input {:value "https://ligaspace.com/link/298usdg897dfgf897sdf987dsf89789438ysfdigysiugy5", :type "text"}]
-           [:button.ui.teal.right.labeled.icon.button
-            [:i.copy.icon]
-            "Do schowka"]]]]))}))
+          (cond @loading? [loader-centered]
+                @failure? [error-message
+                           "Nie udało się wygenerować linka"
+                           "Prosimy odświerzyć stornę i spróbować ponownie"]
+                :else [:div [:p {:style styles/margin-bottom-30} "Został dla Ciebie wygenerowany link wielokrotnego użytku, który będzie ważny 3h. Możesz przesłać go bezpiecznym kanałem osobom, które mają dołączyć do Twojego zespołu."]
+                       [:div.ui.fluid.input
+                        [:input {:value @team-invite-link
+                                 :type  "text"}]
+                        [:button.ui.teal.right.labeled.icon.button
+                         {:class    [(when (not @button-enabled?) "disabled")]
+                          :on-click #(re-frame/dispatch [::teams-events/copy-team-invite-link-to-clipboard @team-invite-link])}
+                         [:i.copy.icon]
+                         (if @button-enabled?
+                           "Do schowka"
+                           "Skopiowano!")]]])]]))}))
 
 
 (defn team-info [team fetching-team?] ; TODO maybe team should be splited to values only used

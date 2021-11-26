@@ -25,3 +25,13 @@ CREATE TABLE IF NOT EXISTS team_user_ (
    user_id UUID REFERENCES user_ (id),
    PRIMARY KEY (team_id, user_id)
 );
+
+--;;
+CREATE TABLE IF NOT EXISTS link (
+   link TEXT PRIMARY KEY UNIQUE NOT NULL,
+   type TEXT NOT NULL,
+   created_at TIMESTAMP NOT NULL,
+   duration_in_ms BIGSERIAL NOT NULL,
+   active BOOLEAN NOT NULL,
+   body JSONB
+);
