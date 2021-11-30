@@ -28,10 +28,11 @@ CREATE TABLE IF NOT EXISTS team_user_ (
 
 --;;
 CREATE TABLE IF NOT EXISTS link (
-   link TEXT PRIMARY KEY UNIQUE NOT NULL,
+   hash TEXT PRIMARY KEY UNIQUE NOT NULL,
    type TEXT NOT NULL,
    created_at TIMESTAMP NOT NULL,
    duration_in_ms BIGSERIAL NOT NULL,
-   active BOOLEAN NOT NULL,
-   body JSONB
+   valid_to TIMESTAMP NOT NULL,
+   created_by UUID REFERENCES user_ (id) NOT NULL,
+   team_id UUID REFERENCES team (id) NOT NULL
 );

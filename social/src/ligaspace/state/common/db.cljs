@@ -4,6 +4,6 @@
   {:user-info nil
    #_:loading #_{:teams-panel true}
    #_:failure #_{:teams-panel false}
-   :active {:add-player-widget false}
+   :active {:team-invite false}
    :entities {:teams []}})
 

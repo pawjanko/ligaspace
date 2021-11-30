@@ -14,9 +14,11 @@
    [ligaspace.brain.middleware :refer [wrap-dev-cors wrap-jwt exception-middleware]]
    [ring.middleware.reload :refer [wrap-reload]]
    [ligaspace.brain.teams.teams :as teams]
+   [ligaspace.brain.service.links :as links]
    [reitit.coercion.malli :as malli]
    [reitit.ring.coercion :as rrc]
-   [ligaspace.brain.teams.validations :as teams-valid])
+   [ligaspace.brain.teams.validations :as teams-valid]
+   [ligaspace.brain.service.validations :as links-valid])
   (:import [org.eclipse.jetty.server.handler StatisticsHandler]))
 
 
@@ -49,9 +51,13 @@
        {:get {:handler    teams/fetch-single-team-handler
               :parameters teams-valid/fetch-single-team-schema}}]]
 
-     ["links" {:middleware [wrap-jwt]}
+     ["/links" {:middleware [wrap-jwt]}
       ["/team-invites/:team-handle"
-       {:post {:handler (fn [x] {:status 201 :body {:link "https://google.com"}})}}]]
+       {:post {:handler links/generate-team-invite-link
+               :parameters links-valid/generate-team-invite-schema}}]]
+     
+
+
      ["/users" {:middleware [wrap-jwt]}
       #_["/:user-id/teams" {:get {:handler    teams/fetch-teams-handler
                                   :parameters teams-valid/fetch-teams-schema}}]]

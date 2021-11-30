@@ -47,14 +47,15 @@
 (re-frame/reg-event-fx
  ::generate-team-invite-link
  (fn [{:keys [db]} [_ _]]
-   {:http-xhrio (xhr-default db
-                             {:method          :post
-                              :suffix-uri (str "links/team-invites/" "legia")
-                              :on-success      [::generate-team-invite-link-success]
-                              :on-failure      [::generate-team-invite-link-failure]})
-    :db (-> db
-            (assoc-in [:failure :generate-team-invite-link] false)
-            (assoc-in [:loading :generate-team-invite-link] true))}))
+   (let [team-handle (get-in db [:references :team-panel-team-handle])]
+     {:http-xhrio (xhr-default db
+                              {:method          :post
+                               :suffix-uri (str "links/team-invites/" team-handle)
+                               :on-success      [::generate-team-invite-link-success]
+                               :on-failure      [::generate-team-invite-link-failure]})
+     :db (-> db
+             (assoc-in [:failure :generate-team-invite-link] false)
+             (assoc-in [:loading :generate-team-invite-link] true))})))
 
 
 (re-frame/reg-event-db
@@ -128,11 +129,11 @@
 
 
 (re-frame/reg-event-fx
- ::add-player-widget-active-toggle
+ ::team-invite-active-toggle
  (fn [{db :db} [_ _]]
    {:db (-> db
-            (update-in [:active :add-player-widget] (fn [x] (not x)))
-            (assoc-in [:active :add-player-widget-button] true))
+            (update-in [:active :team-invite] (fn [x] (not x)))
+            (assoc-in [:active :team-invite-button] true))
     :fx [[:dispatch [::generate-team-invite-link]]]}))
 
 
@@ -148,7 +149,7 @@
  ::copy-team-invite-link-to-clipboard-success
  (fn [db [_ _]]
    (-> db
-       (assoc-in [:active :add-player-widget-button] false))))
+       (assoc-in [:active :team-invite-button] false))))
 
 
 (re-frame/reg-event-db
@@ -184,6 +185,6 @@
                               :on-failure      [::fetch-team-invite-link-failure]})
     :db (-> db
             (assoc-in [:entities :links :team-invite :link] nil)
-            (assoc-in [:failure :add-player-widget] false)
-            (assoc-in [:loading :add-player-widget] true))}))
+            (assoc-in [:failure :team-invite] false)
+            (assoc-in [:loading :team-invite] true))}))
 

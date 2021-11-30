@@ -60,9 +60,9 @@
 
 
 (re-frame/reg-sub 
- ::add-player-widget-active?
+ ::team-invite-active?
  (fn [db]
-   (get-in [:active :add-player-widget] db)))
+   (get-in [:active :team-invite] db)))
 
 
 (re-frame/reg-sub
@@ -72,7 +72,7 @@
 
 
 (re-frame/reg-sub
- ::add-player-widget-visible?
+ ::team-invite-visible?
  (fn [_]
    [(re-frame/subscribe [::team])
     (re-frame/subscribe [::security-subs/username])])

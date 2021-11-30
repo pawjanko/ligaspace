@@ -1,14 +1,10 @@
--- src/ligaspace/brain/db/sql/users.sql
--- Users
-
-
--- :name sql-get-by-id :query :one
+-- :name user-get-by-id :query :one
 -- :doc Get user by id
 SELECT * FROM user_
 WHERE id = :id
 
 
--- :name sql-save-user :returning-execute :one
+-- :name user-save-user :returning-execute :one
 -- :doc Save user
 INSERT INTO user_ (
     id, 
@@ -31,7 +27,7 @@ VALUES (
 RETURNING *
 
 
--- :name sql-update-email-verified :returning-execute :one
+-- :name user-update-email-verified :returning-execute :one
 -- :doc Update email verfied
 UPDATE user_
 SET email_verified = :email-verified,

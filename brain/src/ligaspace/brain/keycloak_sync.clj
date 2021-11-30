@@ -49,7 +49,6 @@
         ch-validate-email    (lch/open conn)
         qname-register "KK.EVENT.CLIENT.LIGASPACE.SUCCESS.ligaspace.REGISTER"
         qname-validate-email "KK.EVENT.CLIENT.LIGASPACE.SUCCESS.ligaspace.VERIFY_EMAIL"] ; TODO what about update event?
-
     (info (format "Connected ch-register. Channel id: %d" (.getChannelNumber ch-register)))
     (info (format "Connected ch-validate-email. Channel id: %d" (.getChannelNumber ch-validate-email)))
     (lc/subscribe ch-register qname-register -message-handler {:auto-ack true})

@@ -2,10 +2,8 @@
   (:require
    [ligaspace.panels.common :refer [panels]]
    [ligaspace.components.common :refer [top-bar-wrapper  loader-centered loader-left]]
-   [fork.re-frame :as fork]
    [re-frame.core :as re-frame]
    [ligaspace.state.common.teams.events :as teams-events]
-   [ligaspace.state.common.navigation.events :as nav-events]
    [ligaspace.common.styles :as styles]
    [ligaspace.state.common.teams.subs :as teams-subs]
    [ligaspace.components.messages :refer [error-message]]
@@ -13,21 +11,21 @@
    [reagent.dom :as rdom]))
 
 
-(defn add-player-widget []
+(defn team-invite []
   (reagent/create-class
    {:component-did-mount
     (fn [this] (.accordion (js/$ (rdom/dom-node this))))
     :reagent-render
     (fn []
-      (let [active? (re-frame/subscribe [::teams-subs/add-player-widget-active?])
+      (let [active? (re-frame/subscribe [::teams-subs/team-invite-active?])
             loading? (re-frame/subscribe [::teams-subs/loading? :generate-team-invite-link])
             failure? (re-frame/subscribe [::teams-subs/failure? :generate-team-invite-link])
             team-invite-link (re-frame/subscribe [::teams-subs/team-invite-link])
-            button-enabled? (re-frame/subscribe [::teams-subs/active? :add-player-widget-button])]
+            button-enabled? (re-frame/subscribe [::teams-subs/active? :team-invite-button])]
         [:div.ui.styled.fluid.accordion
          {:style styles/margin-bottom-60}
          [:div.title
-          {:on-click #(re-frame/dispatch [::teams-events/add-player-widget-active-toggle])}
+          {:on-click #(re-frame/dispatch [::teams-events/team-invite-active-toggle])}
           [:i.dropdown.icon] "Dodaj zawodnika"]
          [:div.content {:class (when @active? [:active])}
           (cond @loading? [loader-centered]
@@ -89,12 +87,12 @@
   []
   (let [team (re-frame/subscribe [::teams-subs/team])
         fetching-team? (re-frame/subscribe [::teams-subs/fetching-single-team?])
-        add-player-widget-visible? (re-frame/subscribe [::teams-subs/add-player-widget-visible?])]
+        team-invite-visible? (re-frame/subscribe [::teams-subs/team-invite-visible?])]
     (fn []
       [:div.ui.stackable.two.column.grid.container
        [:div.column [team-info @team @fetching-team?]]
        [:div.column [:div
-                     (when @add-player-widget-visible? [add-player-widget])
+                     (when @team-invite-visible? [team-invite])
                      [team-members (:members @team) (:leader-username @team) @fetching-team?]]]])))
 
 

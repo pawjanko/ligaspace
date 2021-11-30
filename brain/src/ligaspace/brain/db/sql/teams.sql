@@ -1,4 +1,4 @@
--- :name sql-save-team :returning-execute :one
+-- :name team-save-team :returning-execute :one
 -- :doc Save team
 INSERT INTO
     team (
@@ -19,7 +19,7 @@ VALUES
         :last-change
     ) RETURNING *;
 
--- :name sql-get-single-team-by-handle :query :one
+-- :name team-get-single-team-by-handle :query :one
 -- :doc Get single team by handle
 SELECT
     t.handle,
@@ -49,7 +49,7 @@ where
 GROUP BY
     t.id;
 
--- :name sql-get-teams-of-user :query :many
+-- :name team-get-teams-of-user :query :many
 -- :doc Get all teams of the user 
 SELECT
     t.handle,
@@ -61,7 +61,7 @@ FROM
 WHERE
     tu.user_id = :user-id;
 
--- :name sql-count-by-handle :query :one
+-- :name team-count-by-handle :query :one
 -- :doc Count teams by handle
 SELECT
     COUNT(*)
@@ -70,7 +70,7 @@ FROM
 WHERE
     handle = :handle;
 
--- :name sql-add-user-to-team :returning-execute :one
+-- :name team-add-user-to-team :returning-execute :one
 -- :doc Add user to team
 INSERT INTO
     team_user_ (user_id, team_id)
