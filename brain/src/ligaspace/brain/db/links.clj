@@ -23,3 +23,10 @@
          (assoc :created-by created-by)
          (assoc :leader-id created-by)
          (assoc :team-handle team-handle)))))
+
+
+(defn get-link-info [hash]
+  (info (str "Getting link info for hash:  " hash))
+  (sql/links-get-link-by-hash
+   db-common/datasource
+   {:hash hash}))

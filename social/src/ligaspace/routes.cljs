@@ -12,6 +12,7 @@
          "teams" {"" :teams
                   "/new" :new-team
                   ["/" :team-handle] :team}
+         "links" {["/" :hash] :link}
          "profile" :profile
          "settings" :settings}]))
 

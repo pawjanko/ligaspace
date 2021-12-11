@@ -40,3 +40,14 @@ FROM
     INNER JOIN team t ON t.handle = :team-handle
 WHERE
     t.leader = :leader-id RETURNING *;
+
+
+-- :name links-get-link-by-hash :query :one
+-- :doc Get link by hash
+SELECT
+    l.*, t.handle AS team_handle, t.name AS team_name
+FROM
+    link l
+INNER JOIN team t ON t.id = l.team_id
+WHERE
+    l.hash = :hash;

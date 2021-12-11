@@ -54,6 +54,12 @@
 
 
 (re-frame/reg-sub ; just test
+  ::not-found?
+  (fn [db query-vec]
+    (get-in db (concat [:not-found] (rest query-vec)))))
+
+
+(re-frame/reg-sub ; just test
  ::active?
  (fn [db query-vec]
    (get-in db (concat [:active] (rest query-vec)))))

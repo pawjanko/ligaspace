@@ -8,6 +8,7 @@
    [ligaspace.panels.new-team]
    [ligaspace.panels.team]
    [ligaspace.panels.settings]
+   [ligaspace.panels.link]
    [ligaspace.panels.not-found]
    [ligaspace.panels.common :refer [panels]]))
 

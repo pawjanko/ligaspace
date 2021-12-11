@@ -2,7 +2,8 @@
   (:require
    [re-frame.core :as re-frame]
    [ligaspace.state.common.security.events :as security-events]
-   [ligaspace.state.common.teams.events :as teams-events]))
+   [ligaspace.state.common.teams.events :as teams-events]
+   [ligaspace.state.common.link.events :as links-events]))
 
 
 (re-frame/reg-event-fx
@@ -23,4 +24,7 @@
        :team-panel (assoc effects
                           :fx [[:dispatch [::teams-events/set-team-panel-team (:team-handle route-params)]]
                                [:dispatch [::teams-events/fetch-single-team (:team-handle route-params)]]])
+       :link-panel (assoc effects
+                          #_:fx #_[[:dispatch [::links-events/fetch-link-info (:hash route-params)]]]
+                          :fx [[:dispatch [::security-events/authenticated-dispatch [[::links-events/fetch-link-info (:hash route-params)]]]]])
        effects))))

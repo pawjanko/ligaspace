@@ -49,13 +49,22 @@
            :get        {:handler teams/fetch-teams-handler}}]
       ["/:team-handle"
        {:get {:handler    teams/fetch-single-team-handler
-              :parameters teams-valid/fetch-single-team-schema}}]]
+              :parameters teams-valid/fetch-single-team-schema}}]
+
+      ;; #_["/:team-handle/join"
+      ;;  {:middleware [wrap-jwt]
+      ;;   :get {:handler    teams/
+      ;;         :parameters teams-valid/fetch-single-team-schema}}]
+      ]
 
      ["/links" {:middleware [wrap-jwt]}
       ["/team-invites/:team-handle"
        {:post {:handler links/generate-team-invite-link
-               :parameters links-valid/generate-team-invite-schema}}]]
-     
+               :parameters links-valid/generate-team-invite-schema}}]
+      ["/link-info"
+       {:post {:handler links/fetch-link-info
+               :parameters links/fetch-link-info-schema}}]]
+
 
 
      ["/users" {:middleware [wrap-jwt]}
