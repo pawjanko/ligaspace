@@ -30,8 +30,6 @@
      {:db db
       :fx (reduce (fn [x y] (conj x [:dispatch y])) [] events-to-dispatch)})))
 
-#_(reduce (fn [x y] (conj x [:dispatch y])) [] [[:teams-events/fetch-teams :a] [:teams-events/fetch-teams :b :c]])
-
 (re-frame/reg-event-fx
  ::logout-user ; TODO maybe it can be reg-fx
  (fn [{:keys [db]} [_ _]]

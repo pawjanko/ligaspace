@@ -72,7 +72,7 @@
   [:div.item {:style styles/margin-bottom-10}
    (when leader? [:div.right.floated.content [:div.ui.primary.label {:title "Kapitan"}
                                               [:i.ring.icon] "K"]])
-   [image nil (:profile-picture-url team-member)]
+   [image nil (or (:profile-picture-url team-member) "http://127.0.0.1:5000/static/user.png")]
    [:div.content [:a.header (str (:first-name team-member) " " (:last-name team-member))]]])
 
 
