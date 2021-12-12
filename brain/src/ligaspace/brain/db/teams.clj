@@ -21,18 +21,14 @@
     (jdbc/with-db-transaction [tx db-common/datasource]
       (sql/team-save-team tx team-to-create)
       (sql/team-add-user-to-team tx {:user-id leader
-                                    :team-id team-id}))))
+                                     :team-id team-id}))))
 
 (defn handle-exists? [handle]
   (let [count (:count (sql/team-count-by-handle db-common/datasource {:handle handle}))]
     (if (= count 1) true false)))
 
 (defn get-teams-of-the-user [user-id]
-  (map (fn [result-entry]
-         {:name     (:name result-entry)
-          :handle   (:handle result-entry)
-          :logo-url (:logo-url result-entry)})
-       (sql/team-get-teams-of-user db-common/datasource {:user-id (java.util.UUID/fromString user-id)})))
+  (sql/team-get-teams-of-user db-common/datasource {:user-id (java.util.UUID/fromString user-id)}))
 
 
 (defn get-single-team [handle]
@@ -48,3 +44,10 @@
           (assoc :members members-without-user-id)
           (assoc :leader-username leader-username)
           (dissoc :leader)))))
+
+
+#_(defn add-user-to-team
+    [user-id team-id]
+    (sql/team-add-user-to-team db-common/datasource
+                               {:user-id user-id
+                                :team-id team-id}))

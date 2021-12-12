@@ -18,7 +18,7 @@
 
 (def team-card-styles
   {:style {:min-width 150 :min-height 220
-           :max-width 200 :max-height 270}#_(merge styles/min-width-150 styles/max-width-170)})
+           :max-width 200 :max-height 270} #_(merge styles/min-width-150 styles/max-width-170)})
 
 (defn -new-team []
   (let [on-click #(re-frame/dispatch [::nav-events/navigate [:new-team]])]
@@ -40,11 +40,15 @@
 (defn team [logo-url handle name]
   (let [url  (str "/teams/" handle)]
     [:div.ui.card team-card-styles
-    [:a.image
-     {:href url}
-     [:img.ui.tiny.image {:src (or logo-url "http://127.0.0.1:5000/static/users-solid.svg")}]] ; TODO
-    [:div.content
-     [:a.header {:href url} name]]]))
+     [:a.image
+      {:href url}
+      [:img.ui.tiny.image
+       (if logo-url
+         {:src logo-url}
+         {:style styles/padding-30
+          :src   "http://127.0.0.1:5000/static/users-solid.png"})]] ; TODO
+     [:div.content
+      [:a.header {:href url} name]]]))
 
 (defn teams []
   (let [loading (re-frame/subscribe [::teams-subs/fetching-teams?])

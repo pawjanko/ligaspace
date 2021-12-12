@@ -7,7 +7,12 @@
 (defn fetch-teams-handler
   [_request]
   {:status 200
-   :body   (db-teams/get-teams-of-the-user (get-in _request [:claims :sub]))})
+   :body   (map
+            (fn [result-entry] ; TODO should it be here or in db???
+              {:name     (:name result-entry)
+               :handle   (:handle result-entry)
+               :logo-url (:logo-url result-entry)})
+            (db-teams/get-teams-of-the-user (get-in _request [:claims :sub])))})
 
 
 (defn fetch-single-team-handler

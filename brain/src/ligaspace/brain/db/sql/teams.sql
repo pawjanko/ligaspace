@@ -52,6 +52,7 @@ GROUP BY
 -- :name team-get-teams-of-user :query :many
 -- :doc Get all teams of the user 
 SELECT
+    t.id,
     t.handle,
     t.name,
     t.logo_url

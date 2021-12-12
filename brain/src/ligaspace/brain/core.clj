@@ -63,7 +63,10 @@
                :parameters links-valid/generate-team-invite-schema}}]
       ["/link-info"
        {:post {:handler links/fetch-link-info
-               :parameters links/fetch-link-info-schema}}]]
+               :parameters links/fetch-link-info-schema}}]
+      ["/join-team"
+       {:post {:handler links/join-team
+               #_:parameters #_links/fetch-link-info-schema}}]]
 
 
 

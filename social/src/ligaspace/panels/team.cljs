@@ -35,6 +35,7 @@
                 :else [:div [:p {:style styles/margin-bottom-30} "Został dla Ciebie wygenerowany link wielokrotnego użytku, który będzie ważny 3h. Możesz przesłać go bezpiecznym kanałem osobom, które mają dołączyć do Twojego zespołu."]
                        [:div.ui.fluid.input
                         [:input {:value @team-invite-link
+                                 :on-change (fn [_] @team-invite-link)
                                  :type  "text"}]
                         [:button.ui.teal.right.labeled.icon.button
                          {:class    [(when (not @button-enabled?) "disabled")]
@@ -46,14 +47,19 @@
 
 
 (defn team-info [team fetching-team?] ; TODO maybe team should be splited to values only used
-  [:div
-   [:img.ui.small.rounded.image {:src (:logo-url team)}]
-   [:div {:style styles/margin-top-30}
-    (when (and (nil? team)
-               fetching-team?)
-      [loader-left])]
-   [:h1 (:name team)]
-   [:h3 (:handle team)]])
+  (let [logo-url (:logo-url team)]
+    [:div
+     [:img.ui.small.rounded.image
+      (if logo-url
+        {:src logo-url}
+        {:style styles/padding-30
+         :src   "http://127.0.0.1:5000/static/users-solid.png"})]
+     [:div {:style styles/margin-top-30}
+      (when (and (nil? team)
+                 fetching-team?)
+        [loader-left])]
+     [:h1 (:name team)]
+     [:h3 (:handle team)]]))
 
 
 (defn image

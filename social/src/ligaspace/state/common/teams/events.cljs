@@ -108,7 +108,8 @@
  (fn [{db :db} [_ path new-team-handle]]
    {:db (-> db
             (fork/set-submitting path false))
-    :fx [[:navigate [:team :team-handle new-team-handle]]]}))
+    :fx [[:navigate [:team :team-handle new-team-handle]]
+         [:show-toast ["success" "Pomyślnie utworzono drużynę!"]]]}))
 
 
 (re-frame/reg-event-fx
