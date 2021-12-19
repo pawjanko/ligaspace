@@ -46,6 +46,9 @@
 (def max-width-170
   {:max-width 170})
 
+(def max-width-150
+  {:max-width 150})
+
 (def min-width-150
   {:min-width 150})
 

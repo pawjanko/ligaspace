@@ -17,12 +17,22 @@
       {:status 500})))
 
 
+(def hash-schema
+  [:hash [:and
+          [:string]
+          [:re {:error/message "Hash może się składać jedynie ze znaków alfanumerycznych"} #"^[a-z0-9]+$"]]])
+
+
 (def fetch-link-info-schema
   {:body [:map
           {:error/message "Pole nie może być puste"}
-          [:hash [:and 
-                   [:string]
-                   [:re {:error/message "Hash może się składać jedynie ze znaków alfanumerycznych"} #"^[a-z0-9]+$"]]]]})
+          hash-schema]})
+
+
+(def join-team-schema
+  {:body [:map
+          {:error/message "Pole nie może być puste"}
+          hash-schema]})
 
 
 (defn fetch-link-info
@@ -45,17 +55,18 @@
         valid-to (:valid-to db-link)
         team-id (:team-id db-link)
         user-id-claims (get-in _request [:claims :sub])]
+    (println "----->@" team-id)
     (if (or (nil? db-link)
             (t/> (t/now) valid-to))
       {:status 404
        :body   {}}
-      (do 
+      (do
         (let [user-teams-ids (map #(:id %) (db-teams/get-teams-of-the-user user-id-claims))]
           (println user-teams-ids)
           (if (some #{team-id} user-teams-ids)
-           {:status 400
-            :body {:ls-validation "Już należysz do tego zespołu!"}} 
+            {:status 400
+             :body {:ls-validation "Już należysz do tego zespołu!"}}
             (do
               (db-teams/add-user-to-team user-id-claims team-id)
               {:status 200
-              :body {}})))))))
+               :body {}})))))))

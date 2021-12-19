@@ -46,7 +46,7 @@
           (dissoc :leader)))))
 
 
-#_(defn add-user-to-team
+(defn add-user-to-team
     [user-id team-id]
     (sql/team-add-user-to-team db-common/datasource
                                {:user-id user-id

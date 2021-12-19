@@ -10,6 +10,10 @@
   (sql/user-get-by-id db-common/datasource {:id id}))
 
 
+(defn fetch-user-username [username]
+  (sql/user-get-by-username db-common/datasource {:username username}))
+
+
 (defn create-user [user]
   (info (str "Creating user: " (:id user)))
   (sql/user-save-user db-common/datasource user))

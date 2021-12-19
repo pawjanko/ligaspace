@@ -6,9 +6,11 @@
    [ligaspace.state.common.teams.events :as teams-events]
    [ligaspace.common.styles :as styles]
    [ligaspace.state.common.teams.subs :as teams-subs]
+   [ligaspace.state.common.navigation.events :as nav-events]
    [ligaspace.components.messages :refer [error-message]]
    [reagent.core :as reagent]
-   [reagent.dom :as rdom]))
+   [reagent.dom :as rdom]
+   [ligaspace.routes :refer [url-for]]))
 
 
 (defn team-invite []
@@ -69,7 +71,8 @@
 
 (defn team-member
   [team-member leader?]
-  [:div.item {:style styles/margin-bottom-10}
+  [:a.item {:style styles/margin-bottom-10
+            :on-click #(re-frame/dispatch [::nav-events/navigate [:user :username (:username team-member)]])}
    (when leader? [:div.right.floated.content [:div.ui.primary.label {:title "Kapitan"}
                                               [:i.ring.icon] "K"]])
    [image nil (or (:profile-picture-url team-member) "http://127.0.0.1:5000/static/user.png")]

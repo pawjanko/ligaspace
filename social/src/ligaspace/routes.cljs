@@ -8,13 +8,11 @@
 
 (def routes
   (atom
-   ["/" {"leagues" :leagues
-         "teams" {"" :teams
+   ["/" {"teams" {"" :teams
                   "/new" :new-team
                   ["/" :team-handle] :team}
-         "links" {["/" :hash] :link}
-         "profile" :profile
-         "settings" :settings}]))
+         "users" {["/" :username] :user}
+         "links" {["/" :hash] :link}}]))
 
 (defn parse
   [url]

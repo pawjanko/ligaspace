@@ -15,6 +15,7 @@
    [ring.middleware.reload :refer [wrap-reload]]
    [ligaspace.brain.teams.teams :as teams]
    [ligaspace.brain.service.links :as links]
+   [ligaspace.brain.service.users :as users]
    [reitit.coercion.malli :as malli]
    [reitit.ring.coercion :as rrc]
    [ligaspace.brain.teams.validations :as teams-valid]
@@ -49,13 +50,7 @@
            :get        {:handler teams/fetch-teams-handler}}]
       ["/:team-handle"
        {:get {:handler    teams/fetch-single-team-handler
-              :parameters teams-valid/fetch-single-team-schema}}]
-
-      ;; #_["/:team-handle/join"
-      ;;  {:middleware [wrap-jwt]
-      ;;   :get {:handler    teams/
-      ;;         :parameters teams-valid/fetch-single-team-schema}}]
-      ]
+              :parameters teams-valid/fetch-single-team-schema}}]]
 
      ["/links" {:middleware [wrap-jwt]}
       ["/team-invites/:team-handle"
@@ -66,13 +61,13 @@
                :parameters links/fetch-link-info-schema}}]
       ["/join-team"
        {:post {:handler links/join-team
-               #_:parameters #_links/fetch-link-info-schema}}]]
+               :parameters links/join-team-schema}}]]
 
 
 
-     ["/users" {:middleware [wrap-jwt]}
-      #_["/:user-id/teams" {:get {:handler    teams/fetch-teams-handler
-                                  :parameters teams-valid/fetch-teams-schema}}]]
+     ["/users"
+      ["/:username" {:get {:handler    users/fetch-user
+                           :parameters users/fetch-user-schema}}]]
      #_["/profile-picture" {:post       {:handler    media-images/upload-profile-picture
                                          :parameters {:multipart {}}}
                             :middleware [multipart/multipart-middleware]}]]

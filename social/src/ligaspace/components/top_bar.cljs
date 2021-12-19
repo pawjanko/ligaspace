@@ -10,19 +10,17 @@
 
 
 (defn -drop-down
-  [active-panel]
+  [active-panel user-info]
   (reagent/create-class
    {:component-did-mount
     (fn [this]
       (.dropdown (js/$ (rdom/dom-node this))))
     :reagent-render
     (fn [active-panel]
-      [:div.ui.dropdown.item {:style {:min-width "7em"}} [:img.ui.mini.rounded.image {:src "http://localhost:5000/static/profile.webp"}] [:i.dropdown.icon]
+      [:div.ui.dropdown.item {:style {:min-width "7em"}} [:img.ui.mini.rounded.image {:src "http://127.0.0.1:5000/static/user.png"}] [:i.dropdown.icon]
        [:div.menu
-        [:a.item {:on-click #(re-frame/dispatch [::nav-events/navigate [:profile]])
-                  :class (when (= @active-panel :profile-panel) "active")} "Profil"]
-        [:div.item {:on-click #(re-frame/dispatch [::nav-events/navigate [:settings]])
-                    :class (when (= @active-panel :settings-panel) "active")} "Ustawienia"]
+        [:a.item {:on-click #(re-frame/dispatch [::nav-events/navigate [:user :username (:username user-info)]])
+                  :class    (when (= @active-panel :profile-panel) "active")} "Profil"]
         [:div.divider]
         [:div.item {:on-click #(re-frame/dispatch [::security-events/logout-user])} "Wyloguj"]]])}))
 
@@ -40,9 +38,7 @@
          [:div.right.menu
           [:a.item  {:on-click #(re-frame/dispatch [::nav-events/navigate [:teams]])
                      :class    (when (= @active-panel :teams-panel) "active")} [:i.user.friends.icon] (when (= device :tablet-computer) "DRUŻYNY")]
-          [:a.item {:on-click #(re-frame/dispatch [::nav-events/navigate [:leagues]])
-                    :class (when (= @active-panel :leagues-panel) "active")} [:i.sitemap.icon] (when (= device :tablet-computer) "LIGI")]
-          [-drop-down active-panel]]
+          [-drop-down active-panel @user-info]]
          [:div.right.menu
           [:div.item
            [:button.ui.compact.button "Zaloguj"]]
