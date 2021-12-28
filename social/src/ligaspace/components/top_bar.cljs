@@ -6,7 +6,8 @@
    [ligaspace.state.common.navigation.subs :as nav-subs]
    [ligaspace.state.common.security.subs :as security-subs]
    [ligaspace.state.common.navigation.events :as nav-events]
-   [ligaspace.state.common.security.events :as security-events]))
+   [ligaspace.state.common.security.events :as security-events]
+   [ligaspace.common.styles :as styles]))
 
 
 (defn -drop-down
@@ -41,8 +42,8 @@
           [-drop-down active-panel @user-info]]
          [:div.right.menu
           [:div.item
-           [:button.ui.compact.button "Zaloguj"]]
-          [:div.item
+           [:button.ui.compact.button
+            {:style styles/margin-right-10} "Zaloguj"]
            [:button.ui.compact.primary.button "Zarejestruj"]]])]]]]])
 
 

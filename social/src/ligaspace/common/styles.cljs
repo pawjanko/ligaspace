@@ -35,6 +35,9 @@
 (def margin-top-150
   {:margin-top 150})
 
+(def margin-right-10
+  {:margin-right 10})
+
 
 
 

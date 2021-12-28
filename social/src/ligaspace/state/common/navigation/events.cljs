@@ -19,16 +19,25 @@
    (let [effects {:db (assoc db :active-panel active-panel)}]
      (case active-panel
        :teams-panel (assoc effects
-                           :fx [[:dispatch [::security-events/authenticated-dispatch [[::teams-events/fetch-teams]]]]])
+                           :fx [[:dispatch [::security-events/kc-wrapper2
+                                            true
+                                            [[::teams-events/fetch-teams]]]]])
        :new-team-panel (assoc effects
-                              :fx [[:dispatch [::security-events/authenticated-dispatch]]])
+                              :fx [[:dispatch [::security-events/kc-wrapper2
+                                               true
+                                               []]]])
        :team-panel (assoc effects
-                          :fx [[:dispatch [::teams-events/set-team-panel-team (:team-handle route-params)]]
-                               [:dispatch [::teams-events/fetch-single-team (:team-handle route-params)]]])
+                          :fx [[:dispatch [::security-events/kc-wrapper2
+                                           false
+                                           [[::teams-events/set-team-panel-team (:team-handle route-params)]
+                                            [::teams-events/fetch-single-team (:team-handle route-params)]]]]])
        :user-panel (assoc effects
-                          :fx [[:dispatch [::users-events/fetch-user (:username route-params)]]
-                               #_[:dispatch [::teams-events/fetch-single-team (:team-handle route-params)]]])
+                          :fx [[:dispatch [::security-events/kc-wrapper2
+                                           false
+                                           [[::users-events/fetch-user (:username route-params)]]]]])
        :link-panel (assoc effects
-                          #_:fx #_[[:dispatch [::links-events/fetch-link-info (:hash route-params)]]]
-                          :fx [[:dispatch [::security-events/authenticated-dispatch [[::links-events/fetch-link-info (:hash route-params)]]]]])
+
+                          :fx [[:dispatch [::security-events/kc-wrapper2
+                                           true
+                                           [[::security-events/authenticated-dispatch [[::links-events/fetch-link-info (:hash route-params)]]]]]]])
        effects))))

@@ -38,6 +38,35 @@
     keycloak-obj))
 
 
+(defn kc-wrapper-fn
+  [auth-necessary events-to-dispatch]
+  (println events-to-dispatch)
+  (let [js-keycloak-config (clj->js config/keycloak-config)
+        keycloak-obj (keycloak-js js-keycloak-config)]
+    (-> keycloak-obj
+        (.init #js {"onLoad"           "check-sso"
+                    "checkLoginIframe" false})
+        (.success (fn [authenticated]
+                    (if authenticated
+                      (do (-> keycloak-obj
+                              (.loadUserInfo)
+                              (.success (fn [user-info]
+                                          (when config/debug?
+                                            (info "User token is " (.-token keycloak-obj)))
+                                          (re-frame/dispatch [:ligaspace.state.common.security.events/set-user-info
+                                                              (merge {:token (.-token keycloak-obj)}
+                                                                     (js->clj user-info :keywordize-keys true))])
+                                          (doall (map #(re-frame/dispatch %) events-to-dispatch)))))
+                          (start-token-refresher))
+                      (do (when auth-necessary
+                            (.login keycloak-obj))
+                          (doall (map #(re-frame/dispatch %) events-to-dispatch))))))
+        (.error (fn []
+                  (error "Failed to initialize Keycloak")))) ; TODO should be redirect to Keycloak
+    (re-frame/dispatch [:ligaspace.state.common.security.events/save-kc keycloak-obj])
+    keycloak-obj))
+
+
 (defn check-to-update-token
   [kc-object]
   (let [kc kc-object]

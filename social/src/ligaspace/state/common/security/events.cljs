@@ -23,12 +23,31 @@
 
 (re-frame/reg-event-fx
  ::authenticated-dispatch
-(fn [{:keys [db]} [_ events-to-dispatch]]
+ (fn [{:keys [db]} [_ events-to-dispatch]]
    (if (nil? (:user-info db))
      {:db db
       :authenticate-then-dispatch-fx events-to-dispatch}
      {:db db
       :fx (reduce (fn [x y] (conj x [:dispatch y])) [] events-to-dispatch)})))
+
+(re-frame/reg-fx
+ :kc-wrapper
+ (fn [[auth-necessary events-to-dispatch]]
+   (kc/kc-wrapper-fn auth-necessary events-to-dispatch)))
+
+
+(re-frame/reg-fx
+ :dispatch-allllll
+ (fn [[events-to-dispatch]]
+   (doall (map #(re-frame/dispatch %) events-to-dispatch))))
+
+
+(re-frame/reg-event-fx
+ ::kc-wrapper2 ; TODO maybe it can be reg-fx
+ (fn [{:keys [db]} [_ auth-necessary events-to-dispatch]]
+   (if (nil? (:user-info db))
+     {:fx [[:kc-wrapper [auth-necessary events-to-dispatch]]]}
+     {:fx [[:dispatch-allllll [events-to-dispatch]]]})))
 
 (re-frame/reg-event-fx
  ::logout-user ; TODO maybe it can be reg-fx

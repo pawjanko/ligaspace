@@ -71,7 +71,7 @@
 
 (defn team-member
   [team-member leader?]
-  [:a.item {:style styles/margin-bottom-10
+  [:div.item {:style styles/margin-bottom-10
             :on-click #(re-frame/dispatch [::nav-events/navigate [:user :username (:username team-member)]])}
    (when leader? [:div.right.floated.content [:div.ui.primary.label {:title "Kapitan"}
                                               [:i.ring.icon] "K"]])
@@ -86,7 +86,7 @@
    (when (and (nil? team-members)
               loading?) [loader-centered])
    [:div.ui.middle.aligned.big.list
-    (for [member team-members] ^{:key member}
+    (for [member team-members] ^{:key (:username member)}
          (if (= (:username member) leader-username)
            [team-member member true]
            [team-member member false]))]])
