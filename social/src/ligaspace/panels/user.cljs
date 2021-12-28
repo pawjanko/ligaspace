@@ -6,7 +6,8 @@
    [ligaspace.state.common.user.subs :as users-subs]
    [re-frame.core :as re-frame]
    [ligaspace.components.messages :refer [error-message warning-message]]
-   [ligaspace.common.styles :as styles]))
+   [ligaspace.common.styles :as styles]
+   [ligaspace.common.defaults :as defaults]))
 
 (defn panel-error-message
   []
@@ -30,10 +31,11 @@
         [:div
          [:h1.ui.horizontal.divider
           [:img.rounded.image {:style styles/max-width-150
-                               :src (or "http://127.0.0.1:5000/static/user.png" (:profile-picture-url @user))}]]
+                               :src (or defaults/profile-logo-url-black (:profile-picture-url @user))}]]
          [:div.ui.center.aligned.container
           {:style styles/margin-top-60}
-          [:h1 (str (:first-name @user) " " (:last-name @user))]]]))))
+          [:h1 (str (:first-name @user) " " (:last-name @user))]
+          [:h3 (str "@" (:username @user))]]]))))
 
 (defn user-panel []
   [top-bar-wrapper

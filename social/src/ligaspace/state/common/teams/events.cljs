@@ -60,8 +60,7 @@
 
 (re-frame/reg-event-db
  ::generate-team-invite-link-success
- (fn [db [_ result]]
-   (println (:link result))
+ (fn [db [_ result]]   
    (-> db
        (assoc-in [:entities :team-invite-link] (:link result))
        (assoc-in [:failure :generate-team-invite-link] false)

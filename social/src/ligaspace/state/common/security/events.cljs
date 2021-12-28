@@ -1,7 +1,6 @@
 (ns ligaspace.state.common.security.events
   (:require [re-frame.core :as re-frame]
-            [ligaspace.security.keycloak :as kc]
-            [ligaspace.config :as config]))
+            [ligaspace.security.keycloak :as kc]))
 
 
 (re-frame/reg-event-db
@@ -10,25 +9,11 @@
    (assoc db :kc kc)))
 
 
-(re-frame/reg-fx
- :authenticate-then-dispatch-fx
- (fn [events-to-dispatch]
-   (re-frame/dispatch [::save-kc (kc/init-and-authenticate config/keycloak-config events-to-dispatch)])))
-
-
 (re-frame/reg-event-db
  ::set-user-info
  (fn [db [_ user-info]]
    (assoc db :user-info (select-keys user-info [:token :sub :username]))))
 
-(re-frame/reg-event-fx
- ::authenticated-dispatch
- (fn [{:keys [db]} [_ events-to-dispatch]]
-   (if (nil? (:user-info db))
-     {:db db
-      :authenticate-then-dispatch-fx events-to-dispatch}
-     {:db db
-      :fx (reduce (fn [x y] (conj x [:dispatch y])) [] events-to-dispatch)})))
 
 (re-frame/reg-fx
  :kc-wrapper
@@ -53,7 +38,18 @@
  ::logout-user ; TODO maybe it can be reg-fx
  (fn [{:keys [db]} [_ _]]
    (.logout (:kc db))
-   {:db (assoc db :kc nil)}))
+   {:db (dissoc db :kc :user-info)}))
+
+
+(re-frame/reg-event-fx
+ ::login-user ; TODO maybe it can be reg-fx
+ (fn [{:keys [db]} [_ _]]
+   (.login (:kc db))))
+
+(re-frame/reg-event-fx
+ ::register-user ; TODO maybe it can be reg-fx
+ (fn [{:keys [db]} [_ _]]
+   (.register (:kc db))))
 
 (re-frame/reg-event-fx
  :token-to-update/tick ; TODO check if it can be :: instead of :

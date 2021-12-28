@@ -7,6 +7,7 @@
    [ligaspace.state.common.security.subs :as security-subs]
    [ligaspace.state.common.navigation.events :as nav-events]
    [ligaspace.state.common.security.events :as security-events]
+   [ligaspace.common.defaults :as defaults]
    [ligaspace.common.styles :as styles]))
 
 
@@ -18,7 +19,8 @@
       (.dropdown (js/$ (rdom/dom-node this))))
     :reagent-render
     (fn [active-panel]
-      [:div.ui.dropdown.item {:style {:min-width "7em"}} [:img.ui.mini.rounded.image {:src "http://127.0.0.1:5000/static/user.png"}] [:i.dropdown.icon]
+      [:div.ui.dropdown.item {:style {:min-width "7em"}}
+       [:img.ui.mini.rounded.image {:src defaults/profile-logo-url-white}] [:i.dropdown.icon]
        [:div.menu
         [:a.item {:on-click #(re-frame/dispatch [::nav-events/navigate [:user :username (:username user-info)]])
                   :class    (when (= @active-panel :profile-panel) "active")} "Profil"]
@@ -34,7 +36,7 @@
       [:div.ui.inverted.secondary.menu
        [:a.item {:on-click #(re-frame/dispatch [::nav-events/navigate [:teams]])}
         [:img.ui.image {:class (case device :tablet-computer "small" :mobile "tiny")
-                        :src "http://127.0.0.1:5000/static/LIGASPACE.svg"}]]
+                        :src defaults/ligaspace-logo-url-white}]]
        (if (not (nil? @user-info))
          [:div.right.menu
           [:a.item  {:on-click #(re-frame/dispatch [::nav-events/navigate [:teams]])
@@ -42,9 +44,11 @@
           [-drop-down active-panel @user-info]]
          [:div.right.menu
           [:div.item
-           [:button.ui.compact.button
-            {:style styles/margin-right-10} "Zaloguj"]
-           [:button.ui.compact.primary.button "Zarejestruj"]]])]]]]])
+           [:button.ui.compact.button {:style styles/margin-right-10
+                                       :on-click #(re-frame/dispatch [::security-events/register-user])} "Zarejestruj"]
+           [:button.ui.compact.primary.button
+            {:on-click #(re-frame/dispatch [::security-events/login-user])}
+            "Zaloguj"]]])]]]]])
 
 
 

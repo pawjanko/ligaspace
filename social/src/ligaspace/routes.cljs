@@ -23,7 +23,7 @@
   (apply bidi/path-for (into [@routes] args)))
 
 (defn dispatch
-  [route]  
+  [route]
   (let [panel (keyword (str (name (:handler route)) "-panel"))]
     (re-frame/dispatch [::nav-events/set-active-panel panel (:route-params route)])))
 

@@ -10,7 +10,8 @@
    [ligaspace.components.messages :refer [error-message]]
    [reagent.core :as reagent]
    [reagent.dom :as rdom]
-   [ligaspace.routes :refer [url-for]]))
+   [ligaspace.routes :refer [url-for]]
+   [ligaspace.common.defaults :as defaults]))
 
 
 (defn team-invite []
@@ -55,7 +56,7 @@
       (if logo-url
         {:src logo-url}
         {:style styles/padding-30
-         :src   "http://127.0.0.1:5000/static/users-solid.png"})]
+         :src   defaults/team-logo-url-black})]
      [:div {:style styles/margin-top-30}
       (when (and (nil? team)
                  fetching-team?)
@@ -75,7 +76,7 @@
             :on-click #(re-frame/dispatch [::nav-events/navigate [:user :username (:username team-member)]])}
    (when leader? [:div.right.floated.content [:div.ui.primary.label {:title "Kapitan"}
                                               [:i.ring.icon] "K"]])
-   [image nil (or (:profile-picture-url team-member) "http://127.0.0.1:5000/static/user.png")]
+   [image nil (or (:profile-picture-url team-member) defaults/profile-logo-url-black)]
    [:div.content [:a.header (str (:first-name team-member) " " (:last-name team-member))]]])
 
 

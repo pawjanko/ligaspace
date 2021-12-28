@@ -36,8 +36,7 @@
                                            false
                                            [[::users-events/fetch-user (:username route-params)]]]]])
        :link-panel (assoc effects
-
                           :fx [[:dispatch [::security-events/kc-wrapper2
                                            true
-                                           [[::security-events/authenticated-dispatch [[::links-events/fetch-link-info (:hash route-params)]]]]]]])
+                                           [[::links-events/fetch-link-info (:hash route-params)]]]]])
        effects))))

@@ -6,7 +6,8 @@
    [ligaspace.components.messages :refer [error-message]]
    [ligaspace.components.common :refer [top-bar-wrapper title-container-wrapper]]
    [re-frame.core :as re-frame]
-   [ligaspace.common.styles :as styles]))
+   [ligaspace.common.styles :as styles]
+   [ligaspace.common.defaults :as defaults]))
 
 
 (def teams-bread-crumbs [{:icon :i.user.friends.icon
@@ -18,7 +19,7 @@
 
 (def team-card-styles
   {:style {:min-width 150 :min-height 220
-           :max-width 200 :max-height 270} #_(merge styles/min-width-150 styles/max-width-170)})
+           :max-width 200 :max-height 270}})
 
 (defn -new-team []
   (let [on-click #(re-frame/dispatch [::nav-events/navigate [:new-team]])]
@@ -27,7 +28,7 @@
      [:div.content
       [:a.header  "Stwórz drużynę"]]
      [:a.image
-      [:img {:style styles/padding-30 :src "http://localhost:5000/static/plus.png"}]]]))
+      [:img {:style styles/padding-30 :src defaults/add-team-logo-url-black}]]]))
 
 (defn loading-team []
   [:div.ui.loading.card team-card-styles
@@ -46,7 +47,7 @@
        (if logo-url
          {:src logo-url}
          {:style styles/padding-30
-          :src   "http://127.0.0.1:5000/static/users-solid.png"})]] ; TODO
+          :src   defaults/team-logo-url-black})]] ; TODO
      [:div.content
       [:a.header {:href url} name]]]))
 
