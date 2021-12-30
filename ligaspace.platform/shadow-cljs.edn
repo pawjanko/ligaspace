@@ -1,0 +1,26 @@
+{:nrepl {:port 8778}
+ :source-paths ["src" "test"]
+ :dependencies [[reagent "1.1.0"]
+                [re-frame "1.2.0"]
+                [bidi "2.1.6"]
+                [kibu/pushy "0.3.8"]
+                [binaryage/devtools "1.0.3"]
+                #_[superstructor/re-frame-clipboard-fx "0.0.2"]
+                [re-frisk "1.5.1"]
+                [mount "0.1.16"]
+                [com.taoensso/timbre "5.1.2"]
+                [day8.re-frame/http-fx "0.2.3"]
+                [cljs-ajax "0.7.5"]
+                [fork "2.4.2"]]
+ :dev-http {8281 "resources/public"
+            8291 "target/browser-test"}
+ :builds {:app
+          {:target     :browser
+           :output-dir "resources/public/js/compiled"
+           :asset-path "/js/compiled"
+           :modules {:app {:init-fn ligaspace.platform.core/init}}
+           :devtools {:preloads [re-frisk.preload]}
+           :dev {:compiler-options
+                 {:closure-defines
+                  {}}}}}}
+

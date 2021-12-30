@@ -25,11 +25,8 @@
   {:target     :browser
    :output-dir "resources/public/js/compiled"
    :asset-path "/js/compiled"
-   :modules
-   {:app {:init-fn ligaspace.core/init}}
-   :devtools
-   {:preloads [re-frisk.preload]}
-   :dev
-   {:compiler-options
-    {:closure-defines
-     {}}}}}}
+   :modules {:app {:init-fn ligaspace.core/init}}
+   :devtools {:preloads [re-frisk.preload]}
+   :dev {:compiler-options
+         {:closure-defines
+          {}}}}}}
