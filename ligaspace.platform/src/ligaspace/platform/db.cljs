@@ -1,4 +1,3 @@
 (ns ligaspace.platform.db)
 
-(def default-db
-  {:name "re-frame"})
+(def default-db {})

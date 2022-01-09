@@ -2,16 +2,14 @@
   (:require
    [bidi.bidi :as bidi]
    [pushy.core :as pushy]
-   [re-frame.core :as re-frame]
-   [ligaspace.platform.events :as events]))
+   [re-frame.core :as re-frame]))
 
 (defmulti panels identity)
 (defmethod panels :default [] [:div "No panel found for this route."])
 
 (def routes
   (atom
-    ["/" {""      :home
-          "about" :about}]))
+   ["/" {"" :table}]))
 
 (defn parse
   [url]
@@ -23,8 +21,8 @@
 
 (defn dispatch
   [route]
-  (let [panel (keyword (str (name (:handler route)) "-panel"))]
-    (re-frame/dispatch [::events/set-active-panel panel])))
+  (let [panel (keyword (str (name (:handler route))))]
+    (re-frame/dispatch [:router/set-active-panel panel])))
 
 (defonce history
   (pushy/pushy dispatch parse))
@@ -36,8 +34,3 @@
 (defn start!
   []
   (pushy/start! history))
-
-(re-frame/reg-fx
-  :navigate
-  (fn [handler]
-    (navigate! handler)))
