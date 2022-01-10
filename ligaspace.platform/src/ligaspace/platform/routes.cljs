@@ -21,7 +21,7 @@
 
 (defn dispatch
   [route]
-  (let [panel (keyword (str (name (:handler route))))]
+  (let [panel (keyword (name (:handler route)))]
     (re-frame/dispatch [:router/set-active-panel panel])))
 
 (defonce history
@@ -34,3 +34,10 @@
 (defn start!
   []
   (pushy/start! history))
+
+(defn set-router-effects
+  ([db active-panel]
+   {:db (assoc db :active-panel active-panel)})
+  ([db active-panel auth-necessary events-to-dispatch]
+   {:db (assoc db :active-panel active-panel)
+    :fx [[:dispatch [:security/wrap-events auth-necessary events-to-dispatch]]]}))
