@@ -12,6 +12,11 @@
  (fn [db [_ user-info]]
    (assoc db :user-info (select-keys user-info [:token :sub :username]))))
 
+(re-frame/reg-sub
+ :security/user-info
+ (fn [db _]
+   (:user-info db)))
+
 (re-frame/reg-fx
  :security/run-with-keycloak
  (fn [[auth-necessary events-to-dispatch]]

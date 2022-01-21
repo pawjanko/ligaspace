@@ -1,9 +1,21 @@
-(ns ligaspace.platform.panel.table.view 
-  (:require [ligaspace.platform.routes :as routes]))
+(ns ligaspace.platform.panel.table.view
+  (:require [ligaspace.platform.routes :as routes]
+            ["antd" :as antd]
+            ["@ant-design/icons" :as antdi]
+            [reagent.core :as r]))
+
+
 
 (defn table-panel []
-  (let [name "foo"]
-    [:div
-     [:p "foo"]]))
+  [:div
+   [:p "Fooooooo"]
+   [:p "Fooooooo"]
+   [:p "Fooooooo"]
+   [:p "Fooooooo"]
+   [:p "Fooooooo"]
+   [:p "Fooooooo"]
+   [:p "Fooooooo"]
+   [:p "Fooooooo"]
+   [:p "Fooooooo"]])
 
 (defmethod routes/panels :table [] [table-panel])
