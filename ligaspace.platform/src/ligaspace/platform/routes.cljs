@@ -9,7 +9,8 @@
 
 (def routes
   (atom
-   ["/" {"" :table}]))
+   ["/" {"table" :table
+         "add-scores" :add-scores}]))
 
 (defn parse
   [url]
@@ -40,4 +41,4 @@
    {:db (assoc db :active-panel active-panel)})
   ([db active-panel auth-necessary events-to-dispatch]
    {:db (assoc db :active-panel active-panel)
-    :fx [[:dispatch [:security/wrap-events auth-necessary events-to-dispatch]]]}))
+    :fx [[:dispatch [:security/wrap-events! auth-necessary events-to-dispatch]]]}))

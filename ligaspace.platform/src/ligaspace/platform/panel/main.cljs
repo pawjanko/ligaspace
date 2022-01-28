@@ -5,9 +5,19 @@
             [ligaspace.platform.common.reframe.misc]
             [ligaspace.platform.common.reframe.security]
             [ligaspace.platform.panel.table.view]
+            [ligaspace.platform.panel.add-scores.view]
             ["antd" :as antd]
             ["@ant-design/icons" :as antdi]
             [reagent.core :as r]))
+
+
+(def sider-items
+  [{:panel :table
+    :icon antdi/TableOutlined
+    :name "Tabela"}
+   {:panel :add-scores
+    :icon antdi/FileAddOutlined
+    :name "Dodaj wynik"}])
 
 (def avatar-dropdown-menu
   [:> antd/Menu
@@ -18,7 +28,7 @@
      {:on-click #(rf/dispatch [:security/logout-user])} "Wyloguj"]]])
 
 (defn- header
-  []
+  [user-logged-in?]
   [:> antd/Layout.Header
    {:style {:position "fixed"
             :zIndex 1
@@ -36,12 +46,20 @@
       {:mode "horizontal"
        :theme "dark"}]]
     [:> antd/Col
-     [:> antd/Dropdown
-      {:overlay (r/as-element avatar-dropdown-menu)
-       :trigger ["click"]
-       :placement "bottomRight"}
-      [:> antd/Avatar
-       {:icon (r/create-element antdi/UserOutlined)}]]]]])
+     (if user-logged-in?
+       [:> antd/Dropdown
+        {:overlay (r/as-element avatar-dropdown-menu)
+         :trigger ["click"]
+         :placement "bottomRight"}
+        [:div
+         [:> antd/Avatar
+          {:icon (r/create-element antdi/UserOutlined)}]
+         [:> antdi/CaretDownOutlined
+          {:style {:color "#ECF0F1"}}]]]
+       [:> antd/Button
+        {:type "primary"
+         :on-click #(rf/dispatch [:security/login-user])}
+        "Zaloguj"])]]])
 
 (defn- sider
   [active-panel]
@@ -52,12 +70,13 @@
    [:> antd/Menu
     {:theme "light"
      :mode "inline"
-     :selectedKeys [(case active-panel
-                      :table "1"
-                      :default "1")]}
-    [:> antd/Menu.Item
-     {:key 1
-      :icon (r/create-element antdi/TableOutlined)} "Tabela"]]])
+     :selectedKeys [(str active-panel)]}
+    (for [item sider-items]
+      ^{:key (:panel item)}
+      [:> antd/Menu.Item
+       {:key (:panel item)
+        :icon (r/create-element (:icon item))
+        :onClick #(rf/dispatch [:router/navigate (:panel item)])} (:name item)])]])
 
 (defn- content
   [active-panel-ratom]
@@ -68,12 +87,14 @@
 
 (defn app-frame
   [active-panel-ratom]
-  [:> antd/Layout
-   [header]
-   [:> antd/Layout
-    {:style {:height "100vh"}}
-    [sider @active-panel-ratom]
-    [content active-panel-ratom]]])
+  (let [user-logged-in? (rf/subscribe [:security/user-logged-in?])]
+    (fn []
+      [:> antd/Layout
+       [header @user-logged-in?]
+       [:> antd/Layout
+        {:style {:height "100vh"}}
+        [sider @active-panel-ratom]
+        [content active-panel-ratom]]])))
 
 (defn main-panel []
   (let [active-panel (rf/subscribe [:router/active-panel])]
