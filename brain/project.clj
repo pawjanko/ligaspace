@@ -33,10 +33,10 @@
   :profiles {:uberjar {:aot :all}}
   :repl-options {:init-ns ligaspace.brain.core}
   :main ligaspace.brain.core
-  :migratus {:store         :database ; TODO change this config
+  :migratus {:store         :database
              :migration-dir "migrations"
              :db            {:classname   "org.postgresql.Driver"
                              :subprotocol "postgres"
-                             :subname     "//localhost/ligaspace"
+                             :subname     "//localhost/ligaspace" ; TODO
                              :user        "postgres"
                              :password    "postgres"}})

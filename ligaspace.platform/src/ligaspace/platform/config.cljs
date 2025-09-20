@@ -3,6 +3,8 @@
 (def debug?
   ^boolean goog.DEBUG)
 
+(def brain-url "http://localhost:3000/")
+
 (def keycloak-config
   (let [common-config {:clientId "ligaspace"
                        :realm "LIGASPACE"

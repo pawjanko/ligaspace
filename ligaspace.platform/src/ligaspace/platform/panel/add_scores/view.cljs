@@ -7,8 +7,7 @@
 (defn add-scores-panel []
   [:div
    [:> antd/PageHeader
-    {:title "Nadchodzące spotkania"
-     :subTitle "Spotkania mające nadejsć"}]
+    {:title "Dodaj wynik odbytego meczu"}]
    [:> antd/Row
     [:> antd/Col
      {:lg {:span 2}}]

@@ -82,7 +82,7 @@
   [active-panel-ratom]
   [:> antd/Layout.Content
    {:style {:margin "24px 16px 0"
-            :margin-top 64}}
+            :margin-top 80}}
    (panels @active-panel-ratom)])
 
 (defn app-frame

@@ -13,7 +13,7 @@
    (let [route-entry (partial set-router-effects db active-panel)]
      (case active-panel
        :table (route-entry false [])
-       :add-scores (route-entry false [])
+       :add-scores (route-entry true [])
        (route-entry)))))
 
 (re-frame/reg-event-fx

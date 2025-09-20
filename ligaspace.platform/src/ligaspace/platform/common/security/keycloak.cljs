@@ -25,7 +25,7 @@
   (re-frame/dispatch [:security/start])) ; TODO is this dispatch necesarry?
 
 
-(defn run-with-keycloak
+(defn run-with-keycloak!
   [auth-necessary events-to-dispatch]
   (let [js-keycloak-config (clj->js config/keycloak-config)
         keycloak-obj (keycloak-js js-keycloak-config)]

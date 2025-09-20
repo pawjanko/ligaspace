@@ -28,7 +28,7 @@
 (re-frame/reg-fx
  :security/run-with-keycloak!
  (fn [[auth-necessary events-to-dispatch]]
-   (keycloak/run-with-keycloak auth-necessary events-to-dispatch)))
+   (keycloak/run-with-keycloak! auth-necessary events-to-dispatch)))
 
 (re-frame/reg-event-fx
  :security/wrap-events!
@@ -53,7 +53,7 @@
    {:fx [[:security/login-user! (:kc db)]]}))
 
 (re-frame/reg-event-fx
- :security/logout-user ; TODO maybe it can be reg-fx
+ :security/logout-user
  (fn [{:keys [db]} [_ _]]
    {:fx [[:security/logout-user! (:kc db)]]}))
 

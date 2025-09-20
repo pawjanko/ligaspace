@@ -8,7 +8,6 @@
    [clojure.java.jdbc :as jdbc]
    [cheshire.core :as json]))
 
-
 ; TODO refactor (what params needed)
 
 (defn create-team [{:keys [handle name leader logo_url] :as team}]

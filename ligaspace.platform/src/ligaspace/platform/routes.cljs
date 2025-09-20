@@ -9,8 +9,8 @@
 
 (def routes
   (atom
-   ["/" {"table" :table
-         "add-scores" :add-scores}]))
+   ["/" {"default/" {"table" :table
+                    "add-scores" :add-scores}}]))
 
 (defn parse
   [url]
